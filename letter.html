@@ -77,6 +77,6 @@ let st=0;
 ev.onclick=e=>{
  if(st==0){st=1;ev.classList.add('f');hn.textContent='now tap the little seal';$('tt2').textContent='CLICK SEAL TO OPEN';return}
  if(st==1&&e.target.closest('#wx')){st=2;ev.classList.add('op');$('tt2').remove();hn.textContent='shhh… read it as it is written ✿';
-  setTimeout(()=>{sh.classList.add('in');sh.scrollIntoView({behavior:'smooth',block:'center'})},900);
+  setTimeout(()=>{sh.classList.add('in');SC.show(sh)},900);
   setTimeout(()=>document.fonts.ready.then(()=>{tip.hidden=false;write(L,()=>{tip.hidden=true;nx.classList.add('show')})}),2600)}};
 </script><script src="motion.js"></script></body></html>

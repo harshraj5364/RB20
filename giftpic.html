@@ -24,7 +24,7 @@ ast('gifts',s=>$('bx').innerHTML=s?`<img src="${s}" alt="">`:'<div class="e">ðŸŽ
 pic(G.src,5,s=>$('gi').src=s);
 let opened=0;
 const open=()=>{if(opened)return;opened=1;$('bx').classList.add('open');$('hn').hidden=true;petals(40,true);
-  setTimeout(()=>{$('pol').classList.add('on');$('pol').scrollIntoView({behavior:'smooth',block:'center'})},700);
+  setTimeout(()=>{$('pol').classList.add('on');SC.show($('pol'))},700);
   setTimeout(()=>{$('nt2').classList.add('on');typeWords($('gn'),150,()=>auto(10000))},1900)};
 $('bx').onclick=open;setTimeout(open,6000);
 </script><script src="motion.js"></script></body></html>

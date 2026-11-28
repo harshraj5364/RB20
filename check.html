@@ -7,7 +7,7 @@ body{--ink:#2a1c10;--hd:#b0486a;background:#f6efe3;font-family:'Outfit',sans-ser
 const G={};const add=(g,n,s,vid)=>(G[g]=G[g]||[]).push([n,s,vid]);
 CFG.polaroids.forEach((p,i)=>add('Her photos (polaroids)','polaroid '+(i+1),p.src));
 add('Together photo','your photo together',CFG.together.src);add('Gift photo','the gift you sent her',CFG.gift.src);add('Her photos (other)','cinema',CFG.cinema);
-const sb=CFG.scrapbook;add('Her photos (scrapbook)','scrap notebook',sb.notebook);add('Her photos (scrapbook)','scrap frame',sb.frame);add('Her photos (scrapbook)','scrap bow',sb.bow);
+const sb=CFG.scrapbook;add('Her photos (scrapbook)','scrap notebook',sb.notebook);add('Her photos (scrapbook)','scrap frame',sb.frame);add('Her photos (scrapbook)','scrap bow',sb.bow);sb.film.forEach((s,i)=>add('Her photos (film strip)','film strip '+(i+1),s));add('Her photos (scrapbook)','scrap note picture',sb.note);
 CFG.videos.forEach((v,i)=>add('Her videos','video '+(i+1),v.src,1));add('Her videos','music tape video',CFG.tape.video,1);
 Object.entries(CFG.assets).forEach(([k,v])=>add('Artwork',k,v));
 Object.entries(G).forEach(([g,L])=>{const h=document.createElement('h3');h.textContent=g;$('out').appendChild(h);const w=document.createElement('div');w.className='g';$('out').appendChild(w);

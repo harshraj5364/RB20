@@ -38,10 +38,10 @@ body[data-bg=door] .cap{font-size:1.25rem!important;color:#dbe9e3!important}
 <div id="lbx"><img alt=""></div>
 <button class="next" data-hold>turn the page</button>
 </main><script src="config.js"></script><script src="common.js"></script><script>
-const col=$('col'),lbx=$('lbx');let stop=()=>{};
-CFG.polaroids.forEach((p,i)=>{const f=document.createElement('figure');f.className='po rv';f.style.cssText=`--r:${R(-3.5,3.5).toFixed(1)}deg;transition-delay:${(i%3)*.15}s`;f.innerHTML=`<img alt="" style="aspect-ratio:${P(['1','4/5','5/4'])}"><figcaption class="cp">${p.cap}</figcaption>`;pic(p.src,i,s=>f.firstChild.src=s);f.onclick=()=>{stop();lbx.firstChild.src=f.firstChild.src;lbx.classList.add('on')};col.appendChild(f)});
-lbx.onclick=()=>lbx.classList.remove('on');
+const col=$('col'),lbx=$('lbx');let stop=()=>{},lbp=0;
+CFG.polaroids.forEach((p,i)=>{const f=document.createElement('figure');f.className='po rv';f.style.cssText=`--r:${R(-3.5,3.5).toFixed(1)}deg;transition-delay:${(i%3)*.15}s`;f.innerHTML=`<img alt="" style="aspect-ratio:${P(['1','4/5','5/4'])}"><figcaption class="cp">${p.cap}</figcaption>`;pic(p.src,i,s=>f.firstChild.src=s);f.onclick=()=>{SC.hold=1e12;const b=$('apx');lbp=!!(b&&b.textContent==='❚❚');if(lbp)b.click();lbx.firstChild.src=f.firstChild.src;lbx.classList.add('on')};col.appendChild(f)});
+lbx.onclick=()=>{lbx.classList.remove('on');SC.user(0);if(lbp){lbp=0;const b=$('apx');b&&b.click()}};
 rv('.rv');
-stop=autoScroll(60,3500,()=>{nx.classList.add('show');auto(4500)});
+stop=autoScroll(0,3500,()=>{nx.classList.add('show');auto(4500)});
 setTimeout(()=>nx.classList.add('show'),9000);
 </script><script src="motion.js"></script></body></html>

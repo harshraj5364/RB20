@@ -1,9 +1,41 @@
 const R=(a,b)=>a+Math.random()*(b-a),P=a=>a[Math.random()*a.length|0],B=document.body,$=i=>document.getElementById(i);
+try{history.scrollRestoration='manual'}catch(e){}
 if(!B.dataset.gate&&!sessionStorage.getItem('riya'))location.replace('index.html');
 /* the one list that decides the order of the journey */
 const FLOW=['index','birthday','door','band','days','timeline','together','reading','promises','gift','fromme1','passkey','memories','mletter','mfinal','video1','video2','scrap1','scrap2','scrap3','scrap4','scrap5','scrap6','yesno','gifts','notebook','letter','balloons','page2','closing','page4'];
 const ix=Math.max(0,FLOW.indexOf(location.pathname.split('/').pop().replace('.html','')||'index'));
 const nextUrl=()=>(B.dataset.next||FLOW[ix+1])+'.html';   /* pages opened from the gift box say where to go next with data-next */
+/* ---- everything that scrolls by itself shares one rule: the reader is always in charge ----
+   A touch, wheel, scroll key or scrollbar drag pauses every auto-scroll; they carry on after a few quiet seconds. */
+const SC={hold:0,mv:0,last:0,exp:null,gid:0,ga:0,Q:4200};
+SC.max=()=>Math.max(0,document.documentElement.scrollHeight-innerHeight);
+SC.busy=()=>document.hidden||performance.now()<SC.hold;
+SC.to=y=>{y=Math.min(Math.max(0,y),SC.max());SC.exp=y;try{scrollTo({top:y,behavior:'instant'})}catch(e){scrollTo(0,y)}};
+SC.user=sc=>{const n=performance.now();SC.last=n;SC.hold=n+SC.Q;SC.exp=null;if(sc)SC.mv=n+SC.Q};
+/* ease the page to y; a forced glide (the page answering her tap) only gives way to a new touch, a normal one gives way to any */
+SC.glide=(y,ms,force)=>{
+  y=Math.min(Math.max(0,y),SC.max());const s=scrollY,id=++SC.gid,d=ms||700,t0=performance.now();
+  if(Math.abs(y-s)<3){SC.ga=0;return}
+  SC.ga=id;
+  (function f(n){
+    if(id!==SC.gid)return;
+    if(force?SC.last>t0+120:SC.busy()){SC.ga=0;return}
+    const k=Math.min(1,(n-t0)/d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    SC.to(s+(y-s)*e);
+    if(k<1)requestAnimationFrame(f);else SC.ga=0
+  })(t0)
+};
+/* bring an element into view: centred, or top-aligned when it is taller than the screen so its first line is never lost */
+SC.show=(el,ms)=>{if(!el)return;let t=0;for(let e=el;e;e=e.offsetParent)t+=e.offsetTop;const H=innerHeight,h=el.offsetHeight;SC.glide(h>H*.8?t-H*.12:t-(H-h)/2,ms||800,1)};   /* measured from the layout, so a card that is still sliding in does not throw it off */
+/* keep text that is being written in view */
+SC.follow=el=>{if(SC.busy()||SC.ga)return;const r=el.getBoundingClientRect();if(r.bottom>innerHeight*.78)SC.glide(scrollY+r.bottom-innerHeight*.5,650)};
+(()=>{
+  const skip=e=>e.target&&e.target.closest&&e.target.closest('#apx,.next');
+  ['pointerdown','touchstart','touchend'].forEach(t=>addEventListener(t,e=>{if(!skip(e))SC.user(0)},{passive:true}));
+  ['wheel','touchmove'].forEach(t=>addEventListener(t,e=>{if(!skip(e))SC.user(1)},{passive:true}));
+  addEventListener('keydown',e=>{if(/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key))SC.user(1)},{passive:true});
+  addEventListener('scroll',()=>{if(SC.exp!==null&&Math.abs(scrollY-SC.exp)>2)SC.user(1)},{passive:true})
+})();
 /* page change: fade through the colour of the page you are leaving */
 const go=u=>{const c=getComputedStyle(B).getPropertyValue('--tc').trim()||'#fff',w=document.createElement('div');w.dataset.wp=1;sessionStorage.setItem('tc',c);sessionStorage.setItem('wp','1');w.style.cssText=`position:fixed;inset:0;z-index:99;background:${c};opacity:0;transition:opacity .55s`;B.appendChild(w);requestAnimationFrame(()=>requestAnimationFrame(()=>w.style.opacity=1));setTimeout(()=>location.href=u,580)};
 if(sessionStorage.getItem('wp')){sessionStorage.removeItem('wp');const w=document.createElement('div');w.dataset.wp=1;w.style.cssText=`position:fixed;inset:0;z-index:99;background:${sessionStorage.getItem('tc')||'#fff'};transition:opacity .9s .1s`;B.appendChild(w);requestAnimationFrame(()=>requestAnimationFrame(()=>w.style.opacity=0));setTimeout(()=>w.remove(),1100)}
@@ -51,7 +83,7 @@ function write(root,done){
   });
   const T=t+900,Lf=fr[fr.length-1];
   pen.animate([...fr.map(([a,x,y])=>({transform:`translate(${x}px,${y}px)`,opacity:1,offset:a/T})),{transform:`translate(${Lf[1]+100}px,${Lf[2]+160}px)`,opacity:0,offset:1}],{duration:T,fill:'both'});
-  const iv=setInterval(()=>{const r=pen.getBoundingClientRect();if(r.top>innerHeight*.7)scrollBy({top:r.top-innerHeight*.45,behavior:'smooth'})},600);
+  const iv=setInterval(()=>{const r=pen.getBoundingClientRect();if(r.top>innerHeight*.66&&!SC.busy()&&!SC.ga)SC.glide(scrollY+r.top-innerHeight*.45,650)},450);
   let fin=0;const f=()=>{if(fin)return;fin=1;clearInterval(iv);clearTimeout(tm);root.onclick=null;done&&done()},tm=setTimeout(f,t);
   root.onclick=()=>{try{root.getAnimations({subtree:true}).forEach(a=>a.finish())}catch(e){}f()}
 }
@@ -75,9 +107,9 @@ const shk=e=>e.animate([{transform:'none'},{transform:'translateX(-12px)'},{tran
 /* fade elements in as they scroll into view */
 const rv=(sel,cb)=>{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);cb&&cb(x.target)}}),{threshold:.15});document.querySelectorAll(sel).forEach(e=>io.observe(e))};
 /* words appear one by one, the newest one still pale */
-const typeWords=(el,ms,done)=>{const t=el.textContent.trim().split(/\s+/);el.innerHTML=t.map(w=>`<span class="tw">${w} </span>`).join('');const s=[...el.children];let i=0;(function f(){if(i>0)s[i-1].classList.add('d');if(i<s.length){s[i].classList.add('o');if(i%4==0){const r=s[i].getBoundingClientRect();if(r.bottom>innerHeight*.78)scrollTo({top:scrollY+r.bottom-innerHeight*.5,behavior:'smooth'})}i++;setTimeout(f,ms||110)}else{s[s.length-1].classList.add('d');done&&done()}})()};
+const typeWords=(el,ms,done)=>{const t=el.textContent.trim().split(/\s+/);el.innerHTML=t.map(w=>`<span class="tw">${w} </span>`).join('');const s=[...el.children];let i=0;(function f(){if(i>0)s[i-1].classList.add('d');if(i<s.length){s[i].classList.add('o');if(i%4==0)SC.follow(s[i]);i++;setTimeout(f,ms||110)}else{s[s.length-1].classList.add('d');done&&done()}})()};
 /* move on by itself: a thin bar fills at the bottom, then the next page opens (the round button pauses it) */
-let aT=0,aP=0,aS=0,aL=0,aH=0,aV=0;
+let aT=0,aP=0,aS=0,aL=0,aH=0,aV=0,aU=0,aW=0;
 function auto(ms){
   if(aL)return;aL=ms;
   if(!$('apb'))B.insertAdjacentHTML('beforeend','<div id="apb"><i></i></div><button id="apx" aria-label="pause moving on">❚❚</button>');
@@ -89,15 +121,35 @@ function auto(ms){
   btn.onclick=()=>aP?resume():pause();
   /* leaving the tab pauses it, so she never misses a page */
   if(!aV){aV=1;document.addEventListener('visibilitychange',()=>{if(!aL)return;const b=$('apx');if(!b)return;if(document.hidden&&!aP){aH=1;b.click()}else if(!document.hidden&&aH){aH=0;b.click()}})}
+  /* while she is scrolling or re-reading the countdown holds; it carries on a few quiet seconds later, always with time to look around */
+  if(!aW)aW=setInterval(()=>{const b=$('apx');if(!aL||!b||document.hidden)return;const act=performance.now()<SC.mv;
+    if(act&&!aP){aU=1;b.click()}else if(!act&&aU&&aP){aU=0;aL=Math.max(aL,6000);b.click()}else if(aU&&!aP)aU=0},300)
 }
-function autoStop(){clearTimeout(aT);aT=0;aL=0;aP=0;aH=0;['apb','apx'].forEach(i=>{const e=$(i);e&&e.remove()})}
-/* scroll down by itself; touching the page stops it. Returns a stop() function */
-function autoScroll(speed,delay,done){let stop=0;const halt=()=>stop=1;['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,halt,{once:true,passive:true}));
- setTimeout(()=>{if(stop)return;let y=scrollY,t=performance.now();(function f(n){if(stop)return;y+=(n-t)/1000*speed;t=n;scrollTo({top:y,behavior:'instant'});if(scrollY+innerHeight>=document.documentElement.scrollHeight-4){done&&done();return}requestAnimationFrame(f)})(t)},delay||2500);return halt}
+function autoStop(){clearTimeout(aT);clearInterval(aW);aT=0;aW=0;aL=0;aP=0;aH=0;aU=0;['apb','apx'].forEach(i=>{const e=$(i);e&&e.remove()})}
+/* scroll down by itself at a reading pace (speed in px/s; 0 = worked out from how much there is to read).
+   Touching or scrolling pauses it and it carries on from wherever she is after a few quiet seconds.
+   done() runs once, when the bottom is reached, by itself or by her. Returns stop(). */
+function autoScroll(speed,delay,done){
+  let fin=0,run=0,raf=0,tm=0,pos=0,last=0,v=0;
+  const atEnd=()=>scrollY>=SC.max()-4;
+  const pace=()=>{if(speed)return speed;const w=((document.querySelector('main')||B).innerText.match(/\S+/g)||[]).length;return Math.min(60,Math.max(24,SC.max()/Math.max(14,w*.24)))};
+  const stop=()=>{fin=1;cancelAnimationFrame(raf);clearTimeout(tm)};
+  const fini=()=>{if(fin)return;stop();done&&done()};
+  const tick=n=>{
+    raf=0;if(fin)return;
+    if(SC.busy()){run=0;last=n;if(atEnd())return fini();raf=requestAnimationFrame(tick);return}
+    if(!run){run=1;pos=scrollY}
+    pos+=Math.min(n-last,50)/1000*v;last=n;SC.to(pos);
+    if(atEnd())return fini();
+    raf=requestAnimationFrame(tick)
+  };
+  tm=setTimeout(()=>{if(fin)return;if(atEnd())return fini();v=pace();last=performance.now();raf=requestAnimationFrame(tick)},delay||2500);
+  return stop
+}
 /* reading pages: if the page is taller than the screen it scrolls down gently by itself, then it moves on after enough time to read it */
 function flow(minMs){
   const words=(document.querySelector('main').innerText.match(/\S+/g)||[]).length,read=Math.max(minMs||8000,words*340);
-  if(document.documentElement.scrollHeight>innerHeight+60)autoScroll(38,2600,()=>auto(Math.max(5000,read*.4)));else auto(read);
+  if(document.documentElement.scrollHeight>innerHeight+60)autoScroll(0,2600,()=>auto(Math.max(5000,read*.4)));else auto(read);
 }
 /* museum progress row */
 const prog=n=>{document.querySelector('main').insertAdjacentHTML('beforeend',`<div class="pr">${['🧶','📅','🧭','🪔','✉️','✍️'].map((e,i)=>`<i class="${i<n?'on':''}${i==n-1?' cur':''}">${e}</i>`).join('')}</div><small class="ft">Made for Riya · 19 January</small>`)};

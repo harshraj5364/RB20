@@ -28,7 +28,9 @@ THE ORDER OF THE JOURNEY
 
 HOW THE PAGES MOVE ON BY THEMSELVES
   A thin bar at the bottom fills and the next page opens. The round button pauses it, and it also
-  pauses when she leaves the browser tab. Pages that need a tap (door, band, sealed letters, gift box)
+  pauses when she leaves the browser tab. Long pages also scroll down by themselves at reading pace.
+  Touching, scrolling or pressing a scroll key hands the page back to her: the scrolling and the countdown wait a
+  few quiet seconds, then carry on from wherever she is. Pages that need a tap (door, band, sealed letters, gift box)
   play the next step by themselves if she does nothing for about 15 seconds. Locks (secret code,
   passkey) always wait for her.
 

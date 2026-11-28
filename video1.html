@@ -19,7 +19,7 @@ const I=1,L=CFG.videos.slice((I-1)*2,(I-1)*2+2),TOT=CFG.videos.length;
 $('vg').innerHTML=L.map((V,k)=>`<article class="vc" id="c${k}"><div class="vbox"><video id="v${k}" controls playsinline preload="auto"></video><button class="pl2" id="p${k}" hidden>▶</button><div class="miss" id="m${k}"><span>Her video will appear here.<br>Upload it to the videos folder.</span></div></div><div class="vtx"><p class="vn">0${(I-1)*2+k+1} / 0${TOT}</p><h2>${V.h}</h2><p>${V.t}</p></div></article>`).join('');
 const vs=L.map((V,k)=>$('v'+k));
 /* the first video plays, then the page scrolls to the second and plays it, then the next page opens */
-function next(k){if(k+1<L.length){$('c'+(k+1)).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>start(k+1),900)}else auto(2500)}
+function next(k){if(k+1<L.length){SC.show($('c'+(k+1)));setTimeout(()=>start(k+1),900)}else auto(2500)}
 function start(k){vs[k].play().catch(()=>{if($('m'+k).style.display!=='grid')$('p'+k).hidden=false})}
 L.forEach((V,k)=>{const v=vs[k];
   v.onerror=()=>{$('m'+k).style.display='grid';$('p'+k).hidden=true;setTimeout(()=>next(k),3500)};

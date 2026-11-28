@@ -49,7 +49,7 @@ $('ls').innerHTML=CFG.promises.map((p,i)=>`<li><label><input type="checkbox"> ${
 const ck=[...document.querySelectorAll('#ls input')],c=$('sg2'),x=c.getContext('2d'),nb=$('nb');let dn=0,len=0,lx,ly;x.lineWidth=2.6;x.lineCap='round';x.strokeStyle='#22356b';nb.classList.add('show');
 const st=()=>{const k=ck.filter(i=>i.checked).length,ok=k==ck.length&&len>=120;nb.textContent=k<ck.length?`Tick every promise (${k}/${ck.length})`:len<120?'Now sign above ☝':'Renew our friendship →';nb.style.opacity=ok?1:.6};
 nb.onclick=()=>{if(ck.every(i=>i.checked)&&len>=120)go(nextUrl())};
-ck.forEach(i=>i.onchange=()=>{const li=i.closest('li');li.classList.add('hl');setTimeout(()=>li.classList.remove('hl'),700);st()});
+ck.forEach(i=>i.onchange=()=>{const li=i.closest('li');li.classList.add('hl');setTimeout(()=>li.classList.remove('hl'),700);st();if(ck.every(x=>x.checked)&&len<120)setTimeout(()=>SC.show(c.parentNode),600)});
 const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
 c.onpointerdown=e=>{dn=1;c.setPointerCapture(e.pointerId);[lx,ly]=pt(e);$('ph').hidden=true};
 c.onpointermove=e=>{if(!dn)return;const[a,b]=pt(e);x.beginPath();x.moveTo(lx,ly);x.lineTo(a,b);x.stroke();len+=Math.hypot(a-lx,b-ly);lx=a;ly=b};
