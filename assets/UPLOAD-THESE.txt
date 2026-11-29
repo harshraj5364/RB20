@@ -1,0 +1,18 @@
+THE SCARY, SIGN, FAIRY, MESSAGE AND PICTURE PAGES (copied from your first birthday site)
+Every file below already exists here as a drawn stand-in so the pages work straight away.
+Replace each one with your own file, keeping EXACTLY the same name (spaces and all):
+
+assets/horror2.jpg        background of the scary page (shown full screen)
+assets/creep sign.jpg     the sign she clicks on the sign page (shown up to 400 px wide)
+assets/fairyy22.jpg       background of the fairy world page (shown full screen)
+assets/fairies_world.jpg  the fairy picture on the fairy page (shown about 65% of the width)
+assets/button.png         the round button on the fairy page (shown 100 px wide)
+assets/wish.jpg           banner at the top of the messages page (very wide and short, about 1390 x 80)
+assets/footer.jpg         strip at the bottom of the messages page (very wide and short, about 1390 x 50)
+assets/msg1.jpg ... msg7.jpg, msg9.jpg ... msg12.jpg, msg14.jpg   the 12 message pictures (square works best)
+                          pictures that say "sister" inside them need to be replaced by ones made for a best friend
+assets/next4.gif          the moving arrow on the messages and pictures pages (shown 100 px wide)
+assets/bd.jpg             background of the pictures page (shown full screen)
+assets/img1.jpg ... img7.jpg, 8.jpg, img9.jpg   her 9 pictures (note: the eighth one is called 8.jpg)
+
+Open check.html in the main folder to see which files were found.
