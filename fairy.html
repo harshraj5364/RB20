@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fairy World🧚(❁´◡`❁)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Merienda:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ghost.css">
+</head>
+<body class="gx gx-fairy" data-p="0" style="--tc:#e9a3bd">
+<div class="fairyWorld">
+
+    <img src="assets/fairies_world.jpg" class="fairy" alt="">
+    <p>Oh! I forgot 🤦‍♂️ you are a fairy and fairies deserve happiness...</p>
+
+    <img src="assets/button.png" id="message" alt="click here for your message">
+</div>
+
+<script src="config.js"></script><script src="common.js"></script>
+<script>
+(()=>{
+const b=$('message');let gone=0;
+const leave=()=>{if(gone)return;gone=1;location.href=nextUrl()};          /* an instant page change, like the original */
+b.addEventListener('click',leave);
+b.tabIndex=0;b.setAttribute('role','button');
+b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();leave()}});
+setTimeout(()=>auto(14000),25000);                                        /* nobody pressed it: the moving-on bar carries on, so the journey never gets stuck */
+})();
+</script>
+</body>
+</html>

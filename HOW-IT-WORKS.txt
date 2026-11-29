@@ -10,7 +10,8 @@ FILES
   motion.js       extra polish: tap sparkles, next-page prefetch, keyboard help, "never stuck" helpers
   config.js       EVERYTHING you may want to change: names, dates, photo names, captions, questions, texts
   photos/         her photos (her1.jpg ...), together.jpg, and the artwork made for you (see UPLOAD-THESE.txt)
-  videos/         her four videos and the music tape video (see README.txt inside)
+  videos/         the music tape video (see README.txt inside)
+  assets/         pictures for the spooky, fairy, message and picture pages (see UPLOAD-THESE.txt inside)
   check.html      shows which photos, videos and artwork were found
 
 THINGS TO SET IN config.js
@@ -18,7 +19,6 @@ THINGS TO SET IN config.js
   whatsapp        your WhatsApp number with country code, digits only (for example 919876543210)
   friendsSince    2024-06-15
   photos / polaroids   the compliment written under each picture
-  videos          the title and words beside each of her videos
   qa              the questions she answers on the "Your turn" page
   Any photo path may also be a full web link (https://...), so photos can come from other web pages.
 
@@ -44,3 +44,16 @@ HOW HER ANSWERS REACH YOU
 TIPS
   Keep each photo under about 1.5 MB and each video under 50 MB so pages load quickly.
   The finished zip is small (about 2.5 MB); your photos and videos are added to the folders separately.
+
+THE SCARY, SIGN, FAIRY, MESSAGE AND PICTURE PAGES (right after the passkey page, before the memories page)
+These five pages are copies of the first birthday site (the one with the scary page); where it said sister, it now says best friend.
+  spooky.html   the scary page (was index.html): move the mouse (on a phone: touch the screen), then right click (on a phone: press and hold)
+  sign.html     click the creepy sign (was next(secondPage).html)
+  fairy.html    the fairy world: press the round button (was fairyWorld.html)
+  wishes.html   the message pictures: press the moving arrow (was messages.html)
+  bestie.html   her pictures (was sisPics.html), then an arrow takes her on to the memories page
+  ghost.css     the only stylesheet these pages use (the first site's familypic.css and styleFile1.css in one file;
+                common.css is not loaded there, so nothing clashes). The pictures live in the assets folder.
+  The order of the whole journey is the FLOW list at the top of common.js: to move these five pages, move their names there.
+  Inside these pages the pages change instantly, like the first site. If nobody touches anything, each page carries on
+  by itself after a while, so the journey never gets stuck.

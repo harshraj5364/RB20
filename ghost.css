@@ -1,0 +1,70 @@
+/* ghost.css: the scary, sign, fairy, message and picture pages (copied from the first birthday site).
+   Every rule is scoped to body.gx-*, and common.css is NOT loaded on these pages, so nothing here can touch another page.
+   Fixes made while copying (all seen in the screen recording of the original on a phone):
+   - the background pictures now fill the whole screen (they used to stop where the text stopped)
+   - a proper viewport setting on every page, so phones show the real size instead of a tiny desktop page
+   - the message and picture pages scroll (the original was position:fixed) and fit a phone
+   - no pull-to-refresh and no text-selection popup on the scary page */
+html{overscroll-behavior:none}
+body.gx{margin:0;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;--hd:#ec4096}
+
+/* full-screen backgrounds (a fixed layer works on every phone, unlike background-attachment:fixed) */
+body.gx-scare::before,body.gx-fairy::before,body.gx-pics::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background-repeat:no-repeat;background-position:center;background-size:cover}
+
+/* ---------- 1. the scary page (original index.html) ---------- */
+body.gx-scare{padding:10px;min-height:100vh;min-height:100dvh;box-sizing:border-box;background-color:#0b0004;touch-action:manipulation}
+body.gx-scare::before{background-image:url(assets/horror2.jpg),radial-gradient(ellipse at 50% 42%,#9b0d0d 0,#3b0303 42%,#060000 100%)}
+.gx-scare h1{font-size:clamp(22px,4.4vw,32px)}
+.gx-scare #rightclick,.gx-scare #empty{color:red;font-family:'Eater',cursive;letter-spacing:2px}
+.gx-scare #empty::selection{background-color:rgb(255,0,0);color:rgb(29,28,28)}
+.gx-scare #empty2{display:none;color:darkred}
+.gx-scare #empty3{display:none;color:rgb(225,98,98)}
+.gx-scare #empty2::selection{background-color:black;color:red}
+.gx-scare #empty2.show,.gx-scare #empty3.show{display:block}
+.gx-scare .box{position:fixed;bottom:0;right:0;padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(hover:none){
+  body.gx-scare{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* a long press is the right click: no selecting, no search popup */
+  .gx-scare .box{padding:14px 12px 14px 28px}
+}
+
+/* ---------- 2. the creepy sign (original next(secondPage).html + styleFile1.css) ---------- */
+body.gx-sign{margin:10px;background:#fff;font-family:'Creepster','Nosifer',cursive}
+.gx-sign h2{margin-left:25px}
+.gx-sign img{margin:auto;display:flex;margin-bottom:0;width:400px;max-width:100%;height:auto;cursor:pointer}
+.gx-sign p{margin-top:0;text-align:center;font-size:10px;letter-spacing:4px}
+.gx-sign img:focus-visible{outline:3px solid #e11;outline-offset:4px}
+
+/* ---------- 3. the fairy world (original fairyWorld.html) ---------- */
+body.gx-fairy{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:center;background-color:palevioletred}
+body.gx-fairy::before{background-image:url(assets/fairyy22.jpg),linear-gradient(180deg,#fbe6ee 0,#e9a3bd 55%,#db7093 100%)}
+.gx-fairy .fairyWorld{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;padding:10px 10px 130px;box-sizing:border-box}
+.gx-fairy .fairyWorld .fairy{width:65%;height:auto;max-height:62vh;object-fit:contain}
+.gx-fairy .fairyWorld p{font-family:'Merienda',cursive;font-size:clamp(18px,5vw,28px);font-weight:bolder;color:rgb(232,36,167);text-align:center}
+.gx-fairy .fairyWorld p::selection{color:pink;background-color:white}
+.gx-fairy #message{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:100px;cursor:pointer}
+.gx-fairy #message:focus-visible{outline:3px solid #fff;border-radius:50%}
+
+/* ---------- 4. the messages (original messages.html) ---------- */
+body.gx-wish{background:#fff}
+.gx-wish main{padding-bottom:110px}
+.gx-wish header img,.gx-wish footer img{display:block;width:100%;height:auto;object-fit:fill}
+.gx-wish header img{aspect-ratio:1390/80}
+.gx-wish footer img{aspect-ratio:1390/50;margin-top:5px}
+.gx-wish .msg1{margin:6px 15px 4px;display:flex;flex-wrap:wrap;gap:6px}
+.gx-wish .msg1 img{box-sizing:border-box;width:204px;height:204px;object-fit:cover}
+.gx-wish .bord{border:2px solid purple}
+@media(max-width:520px){.gx-wish .msg1{margin:6px 8px 4px}.gx-wish .msg1 img{width:calc(50% - 3px);height:auto;aspect-ratio:1}}
+.gx-wish #nextPage,.gx-pics #nextPage{position:fixed;right:15px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:100px;height:auto;cursor:pointer;z-index:60}
+.gx-wish #nextPage:focus-visible,.gx-pics #nextPage:focus-visible{outline:3px solid purple;border-radius:12px}
+
+/* ---------- 5. the pictures (original sisPics.html) ---------- */
+body.gx-pics{padding:10px;min-height:100vh;min-height:100dvh;box-sizing:border-box;background-color:#fbeaf3}
+body.gx-pics::before{background-image:url(assets/bd.jpg),linear-gradient(180deg,#fff4f8,#fbe0ec)}
+.gx-pics main{padding-bottom:120px}
+.gx-pics .mainImageSec{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;flex-direction:row;margin-top:15px;margin-bottom:16px}
+.gx-pics .image{width:350px;height:300px;object-fit:cover}
+@media(max-width:760px){.gx-pics .mainImageSec{gap:10px}.gx-pics .image{width:calc(50% - 5px);height:auto;aspect-ratio:7/6}}
+
+/* the moving-on bar and its pause button: the same look as on the rest of the site */
+.gx #apb{position:fixed;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.1);z-index:98}.gx #apb i{display:block;height:100%;width:0;background:var(--hd)}
+.gx #apx{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:98;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.3);font-size:1.1rem;cursor:pointer;color:#222}

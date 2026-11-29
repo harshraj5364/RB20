@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Welcome 🧟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eater&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ghost.css">
+</head>
+<body class="gx gx-scare" data-p="0" style="--tc:#12000a">
+
+<h1 id="rightclick"></h1>
+
+<h1 id="empty">"What r u doing here it is creepy??" If u came here don't do anything!!! This is for ghosts</h1>
+
+<p id="empty2">Now look at bottom right</p>
+<div class="box">
+  <p id="empty3">now right click</p>
+</div>
+
+<script src="config.js"></script><script src="common.js"></script>
+<script>
+/* The original interact.js, rebuilt from the recording: move the mouse (or touch the screen) and the ghost notices;
+   then right click (on a phone: press and hold) to go on. */
+(()=>{
+const T=$('empty'),T2=$('empty2'),T3=$('empty3'),BOX=document.querySelector('.box');
+const touch=matchMedia('(hover:none)').matches;
+if(touch)T3.textContent='now right click (press and hold)';
+let st=0,at=0,ready=0,gone=0,px=-1,py=-1,sx=0,sy=0,lp=0,idle=0;
+setTimeout(()=>ready=1,900);                                   /* ignore the pointer the browser reports while the page is still arriving */
+const leave=()=>{if(gone)return;gone=1;clearTimeout(lp);clearTimeout(idle);location.href=nextUrl()};   /* an instant page change, like the original */
+const moved=()=>{if(st)return;st=1;at=Date.now();T.textContent='I saw that: I told u not to move';T2.classList.add('show');T3.classList.add('show');idle=setTimeout(leave,45000)};
+const ok=()=>Date.now()-at>700;                               /* let the "I saw that" screen be seen before a right click counts */
+
+addEventListener('pointermove',e=>{
+  if(lp&&Math.hypot(e.clientX-sx,e.clientY-sy)>14){clearTimeout(lp);lp=0}
+  if(!ready||st)return;
+  if(px<0){px=e.clientX;py=e.clientY;return}
+  if(Math.hypot(e.clientX-px,e.clientY-py)>8)moved()
+},{passive:true});
+addEventListener('pointerdown',e=>{
+  if(!ready||e.button===2)return;
+  if(!st){moved();return}
+  if(e.pointerType==='touch'&&ok()){sx=e.clientX;sy=e.clientY;clearTimeout(lp);lp=setTimeout(leave,650)}   /* press and hold = right click */
+},{passive:true});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{clearTimeout(lp);lp=0},{passive:true}));
+addEventListener('contextmenu',e=>{e.preventDefault();if(!ready)return;if(!st){moved();return}if(ok())leave()});   /* the real right click */
+addEventListener('keydown',e=>{if(!ready)return;if(!st){moved();return}if((e.key==='Enter'||e.key===' ')&&ok()){e.preventDefault();leave()}});
+BOX.addEventListener('click',()=>{if(touch&&st&&ok())leave()});                                            /* touch: tapping the little message works too */
+setTimeout(()=>{if(!st)moved()},35000);                         /* nobody moved: the ghost "sees" it anyway, so the journey never gets stuck */
+})();
+</script>
+</body>
+</html>

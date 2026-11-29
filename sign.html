@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What's that</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ghost.css">
+</head>
+<body class="gx gx-sign" data-p="0" style="--tc:#ffffff">
+
+<h2>U came here howwww????
+    I told u not to movee but u kept moving now u have to face smthing scary</h2>
+
+<img src="assets/creep sign.jpg" alt="click me!" id="sign">
+
+<p>click the button</p>
+
+<script src="config.js"></script><script src="common.js"></script>
+<script>
+(()=>{
+const s=$('sign');let gone=0;
+const leave=()=>{if(gone)return;gone=1;location.href=nextUrl()};          /* an instant page change, like the original */
+s.addEventListener('click',leave);
+s.tabIndex=0;s.setAttribute('role','button');
+s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();leave()}});
+setTimeout(leave,45000);                                                  /* nobody clicked: open it anyway, so the journey never gets stuck */
+})();
+</script>
+</body>
+</html>

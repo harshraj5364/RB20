@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Riya's Pics</title>
+<link rel="stylesheet" href="ghost.css">
+</head>
+<body class="gx gx-pics" data-p="0" style="--tc:#ffe0ef">
+<main>
+<div class="mainImageSec">
+    <img src="assets/img1.jpg" class="image" alt="">
+    <img src="assets/img2.jpg" class="image" alt="">
+    <img src="assets/img3.jpg" class="image" alt="">
+    <img src="assets/img4.jpg" class="image" alt="">
+    <img src="assets/img5.jpg" class="image" alt="">
+    <img src="assets/img6.jpg" class="image" alt="">
+    <img src="assets/img7.jpg" class="image" alt="">
+    <img src="assets/8.jpg" class="image" alt="">
+    <img src="assets/img9.jpg" class="image" alt="">
+</div>
+</main>
+
+<!-- the original site ended here; this arrow (the same one as on the messages page) takes her on to the memories page -->
+<img src="assets/next4.gif" id="nextPage" alt="next page" tabindex="0" role="button">
+
+<script src="config.js"></script><script src="common.js"></script>
+<script>
+(()=>{
+const n=$('nextPage');let gone=0;
+const leave=()=>{if(gone)return;gone=1;go(nextUrl())};                    /* leaving this part of the journey: the soft fade of the rest of the site */
+n.addEventListener('click',leave);
+n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();leave()}});
+setTimeout(()=>flow(30000),12000);                                        /* after a while the page scrolls by itself, then the bar moves on */
+})();
+</script>
+</body>
+</html>

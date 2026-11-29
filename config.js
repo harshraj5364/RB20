@@ -19,11 +19,6 @@ const CFG={
     {src:'photos/her11.jpg',cap:'That glow, though'},{src:'photos/her12.jpg',cap:'Simply stunning'}],
   scrapbook:{notebook:'photos/her13.jpg',frame:'photos/her14.jpg',bow:'photos/her15.jpg',note:'photos/her2.jpg',
     film:['photos/her1.jpg','photos/her2.jpg','photos/her3.jpg','photos/her4.jpg','photos/her5.jpg']},
-  videos:[                               // her videos: videos/her1.mp4 ... her4.mp4
-    {src:'videos/her1.mp4',h:'That smile',t:'Some smiles do not need a reason. Yours makes the whole room feel warmer, and it is impossible not to smile back.'},
-    {src:'videos/her2.mp4',h:'Those eyes',t:'Eyes that say everything before a single word. Calm, kind, and a little bit mischievous in the best way.'},
-    {src:'videos/her3.mp4',h:'Effortless style',t:'You carry every outfit like it was made just for you. It is not the clothes, it is the grace and confidence you wear them with.'},
-    {src:'videos/her4.mp4',h:'A beautiful heart',t:'Beautiful on the outside, and even more on the inside: kind, funny and real. That is why you are my favourite person.'}],
   tape:{video:'videos/tape.mp4',title:'Our song'},    // the music tape on the gift-box page
   qa:['What is your favourite thing that you own?','What is the most expensive thing you have ever bought?','What is your favourite place in the whole world?','What is your favourite food?','Which song is on repeat for you these days?','What is one dream you want to come true?','What always makes you smile, no matter what?','Anything else you want to tell me?'],
   timeline:[
