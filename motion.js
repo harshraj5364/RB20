@@ -91,5 +91,45 @@
       if (typeof st === 'undefined') return;
       if (st === 0) $('ev').click(); else if (st === 1 && $('wx')) $('wx').click();
     });
+    /* the yes / no question: the "No" button runs away, so after a while the answer is yes */
+    if ($('yes') && $('no')) idle(22000, function () { $('yes').click(); });
+    /* the gift box: if nothing was opened, open the gift photo */
+    if ($('i4') && $('i1')) idle(40000, function () { if (!sessionStorage.getItem('gseen')) $('i4').click(); });
+    /* the questions: nobody answers for a long time, so the page is skipped (typing counts as being busy) */
+    if ($('qq') && $('ans') && $('sk')) idle(100000, function () { if (!$('sk').hidden) $('sk').click(); });
+    /* the promises: ticked and signed one by one, then the page moves on */
+    if ($('sg2') && $('nb') && typeof ck !== 'undefined') {
+      var signed = 0;
+      idle(50000, function () {
+        if (signed) return; signed = 1;
+        var list = ck.filter(function (k) { return !k.checked; }), i = 0;
+        (function tick() {
+          if (i < list.length) { list[i].checked = true; list[i].dispatchEvent(new Event('change')); i++; return setTimeout(tick, 1100); }
+          var w = c.width, h = c.height; x.beginPath(); x.moveTo(w * .16, h * .62);
+          for (var t = 0; t <= 1.001; t += .02) x.lineTo(w * (.16 + t * .64), h * (.56 + .2 * Math.sin(t * 13) * (1 - t * .45) - .08 * Math.sin(t * 5)));
+          x.stroke(); len = 400; if ($('ph')) $('ph').hidden = true; st();
+          setTimeout(function () { nb.click(); }, 1800);
+        })();
+      });
+    }
+    /* the balloons: popped one by one */
+    if ($('ts') && document.querySelector('.bl2')) {
+      var popped = 0;
+      idle(28000, function () {
+        if (popped) return; popped = 1;
+        (function next() { var b = document.querySelector('.bl2'); if (!b) return; b.click(); setTimeout(next, 2200); })();
+      });
+    }
+    /* the six reason cards: opened one by one */
+    if (document.querySelector('.fc') && $('k')) {
+      var opened = 0;
+      idle(35000, function () {
+        if (opened) return; opened = 1;
+        (function next() {
+          var c = [].slice.call(document.querySelectorAll('.fc')).filter(function (e) { return !e.dataset.o; })[0];
+          if (!c) return; c.click(); setTimeout(next, 3800);
+        })();
+      });
+    }
   });
 })();

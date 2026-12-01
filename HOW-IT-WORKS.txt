@@ -45,15 +45,28 @@ TIPS
   Keep each photo under about 1.5 MB and each video under 50 MB so pages load quickly.
   The finished zip is small (about 2.5 MB); your photos and videos are added to the folders separately.
 
-THE SCARY, SIGN, FAIRY, MESSAGE AND PICTURE PAGES (right after the passkey page, before the memories page)
-These five pages are copies of the first birthday site (the one with the scary page); where it said sister, it now says best friend.
+THE SCARY, SIGN, FAIRY, MESSAGE AND PICTURE PAGES (copies of the first birthday site; where it said sister, it now says best friend)
+  Right after the secret code (2007):   spooky.html > sign.html > fairy.html   then the birthday page
+  Just before the museum door:          wishes.html > bestie.html             then the door
   spooky.html   the scary page (was index.html): move the mouse (on a phone: touch the screen), then right click (on a phone: press and hold)
   sign.html     click the creepy sign (was next(secondPage).html)
   fairy.html    the fairy world: press the round button (was fairyWorld.html)
   wishes.html   the message pictures: press the moving arrow (was messages.html)
-  bestie.html   her pictures (was sisPics.html), then an arrow takes her on to the memories page
+  bestie.html   her pictures (was sisPics.html), then an arrow takes her on to the museum door
   ghost.css     the only stylesheet these pages use (the first site's familypic.css and styleFile1.css in one file;
                 common.css is not loaded there, so nothing clashes). The pictures live in the assets folder.
-  The order of the whole journey is the FLOW list at the top of common.js: to move these five pages, move their names there.
-  Inside these pages the pages change instantly, like the first site. If nobody touches anything, each page carries on
-  by itself after a while, so the journey never gets stuck.
+  The order of the whole journey is the FLOW list at the top of common.js: to move a page, move its name there.
+  Inside the scary, sign and fairy pages the page changes instantly, like the first site.
+
+HOW THE PICTURES ARE SIZED (so any picture you upload looks right on a phone and on a laptop)
+  fairyy22.jpg and bd.jpg   backgrounds: shown complete (never cropped or stretched); a soft blurred copy fills the rest of the screen
+  fairies_world.jpg         65% of the width on a laptop, 90% on a phone
+  wish.jpg and footer.jpg   the banner and the strip: 80 px and 50 px tall on a laptop (as on the first site), taller on a phone so they can be read
+  button.png and next4.gif  100 to 120 px wide
+  Open check.html on your site: it shows every picture with its size and tells you when one is too big for a phone.
+
+NEVER STUCK
+  If she does nothing, every page carries on by itself after a while (the scary page after about 80 seconds, the sign and the fairy
+  pages after about 45), including the pages that wait for taps: the yes / no page answers yes, the gift box opens the gift photo,
+  the questions page is skipped, the promises are ticked and signed, the balloons pop, the six cards open. Only the two secret codes
+  (2007 and 1901) wait for her, because they are locks. As soon as she touches the screen, the waiting starts again.

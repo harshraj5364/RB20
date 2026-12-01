@@ -8,8 +8,14 @@
 html{overscroll-behavior:none}
 body.gx{margin:0;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;--hd:#ec4096}
 
-/* full-screen backgrounds (a fixed layer works on every phone, unlike background-attachment:fixed) */
-body.gx-scare::before,body.gx-fairy::before,body.gx-pics::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background-repeat:no-repeat;background-position:center;background-size:cover}
+/* full-screen backgrounds (a fixed layer works on every phone, unlike background-attachment:fixed).
+   The scary page is a texture, so it simply covers the screen. The fairy and picture pages use whole pictures:
+   those are shown complete (never cropped, never stretched), and a soft blurred copy of the same picture fills the rest of the screen. */
+body.gx-scare::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background-repeat:no-repeat;background-position:center;background-size:cover}
+body.gx-fairy::before,body.gx-pics::before{content:"";position:fixed;top:-24px;right:-24px;bottom:-24px;left:-24px;z-index:-2;background-repeat:no-repeat;background-position:center;background-size:cover;filter:blur(16px)}
+body.gx-fairy::after,body.gx-pics::after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background-repeat:no-repeat;background-position:center top;background-size:contain}
+body.gx-fairy::after{filter:drop-shadow(0 0 22px rgba(255,236,244,.9))}   /* a soft glow so the edge of the sharp picture melts into the blurred copy */
+body.gx-pics::after{filter:drop-shadow(0 0 22px rgba(255,246,232,.9))}
 
 /* ---------- 1. the scary page (original index.html) ---------- */
 body.gx-scare{padding:10px;min-height:100vh;min-height:100dvh;box-sizing:border-box;background-color:#0b0004;touch-action:manipulation}
@@ -33,33 +39,40 @@ body.gx-sign{margin:10px;background:#fff;font-family:'Creepster','Nosifer',cursi
 .gx-sign img{margin:auto;display:flex;margin-bottom:0;width:400px;max-width:100%;height:auto;cursor:pointer}
 .gx-sign p{margin-top:0;text-align:center;font-size:10px;letter-spacing:4px}
 .gx-sign img:focus-visible{outline:3px solid #e11;outline-offset:4px}
+@media(max-width:600px){.gx-sign p{font-size:12px}}
 
 /* ---------- 3. the fairy world (original fairyWorld.html) ---------- */
 body.gx-fairy{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:center;background-color:palevioletred}
 body.gx-fairy::before{background-image:url(assets/fairyy22.jpg),linear-gradient(180deg,#fbe6ee 0,#e9a3bd 55%,#db7093 100%)}
+body.gx-fairy::after{background-image:url(assets/fairyy22.jpg)}
 .gx-fairy .fairyWorld{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;padding:10px 10px 130px;box-sizing:border-box}
-.gx-fairy .fairyWorld .fairy{width:65%;height:auto;max-height:62vh;object-fit:contain}
+.gx-fairy .fairyWorld .fairy{width:65%;height:auto;max-height:58vh;object-fit:contain}
+@media(max-width:600px){.gx-fairy .fairyWorld .fairy{width:90%}}
+@media(max-height:520px){.gx-fairy .fairyWorld{padding:10px 150px 20px 10px}.gx-fairy .fairyWorld .fairy{max-height:50vh}}   /* a phone turned sideways */
 .gx-fairy .fairyWorld p{font-family:'Merienda',cursive;font-size:clamp(18px,5vw,28px);font-weight:bolder;color:rgb(232,36,167);text-align:center}
 .gx-fairy .fairyWorld p::selection{color:pink;background-color:white}
-.gx-fairy #message{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:100px;cursor:pointer}
+.gx-fairy #message{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:clamp(100px,30vw,120px);height:auto;cursor:pointer}
 .gx-fairy #message:focus-visible{outline:3px solid #fff;border-radius:50%}
 
 /* ---------- 4. the messages (original messages.html) ---------- */
 body.gx-wish{background:#fff}
 .gx-wish main{padding-bottom:110px}
-.gx-wish header img,.gx-wish footer img{display:block;width:100%;height:auto;object-fit:fill}
-.gx-wish header img{aspect-ratio:1390/80}
-.gx-wish footer img{aspect-ratio:1390/50;margin-top:5px}
+.gx-wish header img,.gx-wish footer img{display:block;width:100%;object-fit:fill}
+.gx-wish header img{height:80px}                                    /* 1390 x 80, as on the first site, on a wide screen */
+.gx-wish footer img{height:50px;margin-top:5px}
+@media(max-width:899px){.gx-wish header img{height:120px}.gx-wish footer img{height:40px;object-fit:cover}}
+@media(max-width:520px){.gx-wish header img{height:max(120px,36vw)}.gx-wish footer img{height:clamp(32px,9vw,40px)}}   /* a phone gets a banner you can actually read */
 .gx-wish .msg1{margin:6px 15px 4px;display:flex;flex-wrap:wrap;gap:6px}
 .gx-wish .msg1 img{box-sizing:border-box;width:204px;height:204px;object-fit:cover}
 .gx-wish .bord{border:2px solid purple}
 @media(max-width:520px){.gx-wish .msg1{margin:6px 8px 4px}.gx-wish .msg1 img{width:calc(50% - 3px);height:auto;aspect-ratio:1}}
-.gx-wish #nextPage,.gx-pics #nextPage{position:fixed;right:15px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:100px;height:auto;cursor:pointer;z-index:60}
+.gx-wish #nextPage,.gx-pics #nextPage{position:fixed;right:15px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:clamp(100px,30vw,120px);height:auto;cursor:pointer;z-index:60}
 .gx-wish #nextPage:focus-visible,.gx-pics #nextPage:focus-visible{outline:3px solid purple;border-radius:12px}
 
 /* ---------- 5. the pictures (original sisPics.html) ---------- */
 body.gx-pics{padding:10px;min-height:100vh;min-height:100dvh;box-sizing:border-box;background-color:#fbeaf3}
 body.gx-pics::before{background-image:url(assets/bd.jpg),linear-gradient(180deg,#fff4f8,#fbe0ec)}
+body.gx-pics::after{background-image:url(assets/bd.jpg)}
 .gx-pics main{padding-bottom:120px}
 .gx-pics .mainImageSec{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;flex-direction:row;margin-top:15px;margin-bottom:16px}
 .gx-pics .image{width:350px;height:300px;object-fit:cover}

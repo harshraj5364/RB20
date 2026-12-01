@@ -2,7 +2,7 @@ const R=(a,b)=>a+Math.random()*(b-a),P=a=>a[Math.random()*a.length|0],B=document
 try{history.scrollRestoration='manual'}catch(e){}
 if(!B.dataset.gate&&!sessionStorage.getItem('riya'))location.replace('index.html');
 /* the one list that decides the order of the journey */
-const FLOW=['index','birthday','door','band','days','timeline','together','reading','promises','gift','fromme1','passkey','spooky','sign','fairy','wishes','bestie','memories','mletter','mfinal','scrap1','scrap2','scrap3','scrap4','scrap5','scrap6','yesno','gifts','notebook','letter','balloons','page2','closing','page4'];
+const FLOW=['index','spooky','sign','fairy','birthday','wishes','bestie','door','band','days','timeline','together','reading','promises','gift','fromme1','passkey','memories','mletter','mfinal','scrap1','scrap2','scrap3','scrap4','scrap5','scrap6','yesno','gifts','notebook','letter','balloons','page2','closing','page4'];
 const ix=Math.max(0,FLOW.indexOf(location.pathname.split('/').pop().replace('.html','')||'index'));
 const nextUrl=()=>(B.dataset.next||FLOW[ix+1])+'.html';   /* pages opened from the gift box say where to go next with data-next */
 /* ---- everything that scrolls by itself shares one rule: the reader is always in charge ----

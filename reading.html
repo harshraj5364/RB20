@@ -44,6 +44,6 @@ body[data-bg=door] .cap{font-size:1.25rem!important;color:#dbe9e3!important}
 <button class="next" data-hold>One last room →</button>
 </main><script src="config.js"></script><script src="common.js"></script><script>
 const open=()=>{$('env').classList.add('gone');$('hn').hidden=true;setTimeout(()=>{$('env').hidden=true;$('h').innerHTML=`${CFG.from||'Someone'} wrote you <mark class="m">this</mark>.`;$('nt').hidden=false;$('sg').textContent='— '+(CFG.from||'your friend');
- tw($('tx'),"I don't say it enough, but becoming your best friend is one of the best things that has happened to me. You make everything better just by being you.",()=>{$('hug').hidden=false;nx.classList.add('show')},34)},800)};
+ tw($('tx'),"I don't say it enough, but becoming your best friend is one of the best things that has happened to me. You make everything better just by being you.",()=>{$('hug').hidden=false;nx.classList.add('show');setTimeout(()=>auto(11000),1500)},34)},800)};
 $('env').onclick=open;prog(5);
 </script><script src="motion.js"></script></body></html>

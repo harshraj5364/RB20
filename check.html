@@ -1,9 +1,16 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Upload check</title><link rel="stylesheet" href="common.css"><style>
 body{--ink:#2a1c10;--hd:#b0486a;background:#f6efe3;font-family:'Outfit',sans-serif}main{justify-content:flex-start;text-align:left}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.8rem;width:100%}.c{background:#fff;border-radius:10px;padding:.6rem;font-size:.95rem;box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
-.c img{width:100%;height:96px;object-fit:contain;background:#f1ebe0;border-radius:6px}.ok{color:#117a3a;font-weight:700}.no{color:#c0392b;font-weight:700}h3{margin:1rem 0 .2rem}</style></head><body data-gate="1" data-p="0"><main>
-<h1 style="font-size:2.6rem">Upload check</h1><p class="cap">Green = found. Red = missing, so a stand-in is used. File names are in photos/UPLOAD-THESE.txt, videos/README.txt and assets/UPLOAD-THESE.txt.</p><div id="out" style="width:100%"></div></main>
+.c img{width:100%;height:96px;object-fit:contain;background:#f1ebe0;border-radius:6px}.ok{color:#117a3a;font-weight:700}.no{color:#c0392b;font-weight:700}.wn{color:#b9770e;font-weight:700}h3{margin:1rem 0 .2rem}</style></head><body data-gate="1" data-p="0"><main>
+<h1 style="font-size:2.6rem">Upload check</h1><p class="cap">Green = found. Red = missing, so a stand-in is used. Under each found picture you also see its size, with advice if it is too big for a phone. File names are in photos/UPLOAD-THESE.txt, videos/README.txt and assets/UPLOAD-THESE.txt.</p><div id="out" style="width:100%"></div></main>
 <script src="config.js"></script><script src="common.js"></script><script>
+const KB=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
+/* size report: how big each picture is, with advice when it is too heavy for a phone (or for GitHub's upload page) */
+const sz=(d,s,w,h,vid)=>{const set=b=>{const gif=/\.gif$/i.test(s);let c='ok',t='good size';
+  if(vid){if(b>25*1048576){c='no';t="over 25 MB: GitHub's website refuses it, make the video smaller"}else if(b>12*1048576){c='wn';t='quite big, a shorter or smaller video loads faster'}}
+  else{const warn=gif?1.2e6:7e5,bad=gif?3e6:2e6;if(b>bad){c='no';t='too heavy: resize to about 1600 px wide'}else if(b>warn||w>3000){c='wn';t='a little heavy: about 1600 px wide is plenty'}}
+  const e=document.createElement('div');e.className=c;e.style.fontSize='.82rem';e.textContent=(w?w+'×'+h+' · ':'')+KB(b)+' · '+t;d.appendChild(e)};
+  fetch(s,{method:'HEAD'}).then(r=>+r.headers.get('content-length')||0).then(n=>n?n:fetch(s).then(r=>r.blob()).then(b=>b.size)).then(set).catch(()=>{})};
 const G={};const add=(g,n,s,vid)=>(G[g]=G[g]||[]).push([n,s,vid]);
 CFG.polaroids.forEach((p,i)=>add('Her photos (polaroids)','polaroid '+(i+1),p.src));
 add('Together photo','your photo together',CFG.together.src);add('Gift photo','the gift you sent her',CFG.gift.src);add('Her photos (other)','cinema',CFG.cinema);
@@ -14,5 +21,5 @@ Object.entries(CFG.assets).forEach(([k,v])=>add('Artwork',k,v));
 Object.entries(G).forEach(([g,L])=>{const h=document.createElement('h3');h.textContent=g;$('out').appendChild(h);const w=document.createElement('div');w.className='g';$('out').appendChild(w);
  L.forEach(([n,s,vid])=>{const d=document.createElement('div');d.className='c';d.innerHTML=(vid?'<div style="height:96px;display:grid;place-items:center;background:#f1ebe0;border-radius:6px">🎞</div>':'<img alt="">')+`<b>${n}</b><br><small>${s}</small><br><span>checking…</span>`;w.appendChild(d);
   const sp=d.querySelector('span'),good=()=>{sp.className='ok';sp.textContent='✓ found'},bad=()=>{sp.className='no';sp.textContent='✕ missing'};
-  if(vid){const m=document.createElement('video');m.onloadedmetadata=good;m.onerror=bad;m.preload='metadata';m.src=s}else{const m=new Image();m.onload=()=>{d.querySelector('img').src=s;good()};m.onerror=bad;m.src=s}})});
+  if(vid){const m=document.createElement('video');m.onloadedmetadata=()=>{good();sz(d,s,0,0,1)};m.onerror=bad;m.preload='metadata';m.src=s}else{const m=new Image();m.onload=()=>{d.querySelector('img').src=s;good();sz(d,s,m.naturalWidth,m.naturalHeight)};m.onerror=bad;m.src=s}})});
 </script><script src="motion.js"></script></body></html>

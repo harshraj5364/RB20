@@ -10,7 +10,9 @@ main{gap:1.2rem}
 .ms2{display:none;position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;place-items:center;text-align:center;padding:1.4rem;color:#fff;font:700 1.5rem/1.4 'Baloo 2',cursive;background:linear-gradient(135deg,#6b4bb8,#a98be8);border-radius:8px 8px 0 0}
 .ctl{display:flex;align-items:center;gap:1rem;padding:.9rem 1.2rem .4rem}
 .tt{font:700 1.55rem 'Baloo 2',cursive;color:#3a2480;white-space:nowrap}
-.bar{flex:1;height:10px;border-radius:99px;background:#e2d8fa;cursor:pointer;position:relative}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#6b4bb8;width:0}
+.bar{flex:1;height:10px;border-radius:99px;background:#e2d8fa;cursor:pointer;position:relative}
+.bar::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}   /* a thumb-sized area to tap on the thin bar */
+#pv,#nx2{min-width:44px;min-height:44px}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#6b4bb8;width:0}
 #tm{font:700 1.15rem 'Baloo 2',cursive;color:#3a2480}
 .btns{display:flex;gap:1.4rem;justify-content:center;align-items:center;font-size:2rem;color:#2a1a66}.btns button{background:none;border:0;font-size:inherit;color:inherit;cursor:pointer}
 #pp{width:70px;height:70px;border-radius:50%;background:#2a1a66;color:#fff;font-size:1.9rem}
@@ -47,7 +49,7 @@ body[data-bg=door] .cap{font-size:1.25rem!important;color:#dbe9e3!important}
 </style></head><body data-next="notebook" data-p="0"><main>
 <div class="stars" id="stars"></div>
 <h1 class="ttl rise">press play ♪</h1>
-<div class="frame rise" style="--i:2"><video id="v" playsinline preload="auto"></video><div class="ms2" id="ms"><span>Your video will play here.<br>Upload it as videos/tape.mp4</span></div>
+<div class="frame rise" style="--i:2"><video id="v" playsinline preload="auto"></video><div class="ms2" id="ms"><span>This tape is still being recorded ♪</span></div>
 <div class="ctl"><span class="tt" id="tt"></span><div class="bar" id="bar"><i id="pg"></i></div><span id="tm">0:00</span></div>
 <div class="btns"><button id="hb">♡</button><button id="pv">⏮</button><button id="pp">▶</button><button id="nx2">⏭</button><button id="rp">↻</button></div><div class="dog" id="dog">🐶</div></div>
 <button class="back bk3" onclick="go('gifts.html')">‹ back to the box</button>
