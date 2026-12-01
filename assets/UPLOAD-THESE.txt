@@ -2,17 +2,17 @@ THE SCARY, SIGN, FAIRY, MESSAGE AND PICTURE PAGES (copied from your first birthd
 Every file below already exists here as a drawn stand-in so the pages work straight away.
 Replace each one with your own file, keeping EXACTLY the same name (spaces and all):
 
-assets/horror2.jpg        background of the scary page (shown full screen)
-assets/creep sign.jpg     the sign she clicks on the sign page (shown up to 400 px wide)
-assets/fairyy22.jpg       background of the fairy world page (shown full screen)
-assets/fairies_world.jpg  the fairy picture on the fairy page (shown about 65% of the width)
-assets/button.png         the round button on the fairy page (shown 100 px wide)
-assets/wish.jpg           banner at the top of the messages page (very wide and short, about 1390 x 80)
-assets/footer.jpg         strip at the bottom of the messages page (very wide and short, about 1390 x 50)
-assets/msg1.jpg ... msg7.jpg, msg9.jpg ... msg12.jpg, msg14.jpg   the 12 message pictures (square works best)
+assets/horror2.jpg        background of the scary page: about 1600 x 900, under 400 KB (covers the screen)
+assets/creep sign.jpg     the sign she clicks: about 800 px wide (shown up to 400 px)
+assets/fairyy22.jpg       background of the fairy page: about 1920 x 1080, under 400 KB (shown complete, never cropped)
+assets/fairies_world.jpg  the fairy picture: about 1600 x 900 (wide works best), under 300 KB (65% wide, 90% on a phone)
+assets/button.png         the round button on the fairy page: about 300 x 300, see-through PNG (shown 100 to 120 px)
+assets/wish.jpg           banner on top of the messages page: about 1200 x 600 (80 px tall on a laptop, taller on a phone)
+assets/footer.jpg         strip at the bottom of the messages page: about 1600 x 100 (thin)
+assets/msg1.jpg ... msg7.jpg, msg9.jpg ... msg12.jpg, msg14.jpg   the 12 message pictures, square, about 600 x 600
                           pictures that say "sister" inside them need to be replaced by ones made for a best friend
-assets/next4.gif          the moving arrow on the messages and pictures pages (shown 100 px wide)
-assets/bd.jpg             background of the pictures page (shown full screen)
-assets/img1.jpg ... img7.jpg, 8.jpg, img9.jpg   her 9 pictures (note: the eighth one is called 8.jpg)
+assets/next4.gif          the moving arrow on the messages and pictures pages: about 220 px wide, under 500 KB
+assets/bd.jpg             background of the pictures page: about 1600 x 1200, under 400 KB (shown complete, never cropped)
+assets/img1.jpg ... img7.jpg, 8.jpg, img9.jpg   her 9 pictures, about 900 x 770 (the eighth one is called 8.jpg)
 
 Open check.html in the main folder to see which files were found.
