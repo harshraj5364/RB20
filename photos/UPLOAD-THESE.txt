@@ -9,7 +9,7 @@ HER PHOTOS (JPG, ideally about 1200 px wide and under 500 KB each)
 her1.jpg ... her5.jpg         the film strip on the scrapbook page (her2.jpg is also the picture on the scrapbook note)
 her5.jpg ... her12.jpg        the polaroid wall (each gets a compliment beside it)
 her13.jpg her14.jpg her15.jpg the scrapbook pages (notebook, frame and bow)
-together.jpg                  the ONE photo of the two of you ("A wish that came true" page and the last scrapbook note)
+together.jpg                  the ONE photo of the two of you ("A wish that came true" page, the last scrapbook note and under the final message)
 gift.jpg                      a photo of the gift you sent her (opens from the gift icon in the gift box, with your note)
 cinema.jpg                    shown on the cinema screen (a portrait of her, landscape works best)
 garden.jpg                    full-screen flower or sunflower field (wide, landscape)
@@ -26,7 +26,6 @@ locket.png           padlock or locket icon on the passkey page
 cat-flower.png       cat holding flowers (the "Do you wanna see what I made for you" page)
 cat-orange.png cat-white.png   the two cats at the corners of the cinema page
 cat-garden.png       small standing cat for the flower garden page
-cat-tulips.png       cat sticker with tulips for the questions page
 dog.png              dog sticker for the music tape page
 poinsettia.png       red flowers for the postcard page
 star.png cupcake.png quilted star and cupcake stickers for the scrapbook
