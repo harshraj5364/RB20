@@ -40,9 +40,16 @@ body[data-bg=door] .cap{font-size:1.25rem!important;color:#dbe9e3!important}
 .lines span{font-size:1.05rem!important;color:#2e2218!important}.cd h3{font-size:1.7rem!important}
 .op{font-size:1.7rem!important}.qb h3{font-size:2.4rem!important}#ts{font-size:clamp(2rem,4.8vw,3.2rem)!important}
 .fr h3{font-size:2rem!important}.bk p{font-size:1.5rem!important;color:#1f3a30!important}
-</style></head><body data-gate="1" data-bg="mag" data-p="0"><main>
+</style><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7ecd2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<meta name="description" content="A little something, made for you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="For Riya">
+<meta property="og:description" content="A little something, made for you.">
+</head><body data-gate="1" data-bg="mag" data-p="0"><main>
 <div id="col" class="rise"></div>
-<div class="kc rise" style="--i:2"><h2>Enter the <b>SECRET CODE</b></h2><div class="bx" id="bx"><i></i><i></i><i></i><i></i></div><div class="kp" id="kp"></div><small id="m">hint: the year you were born</small></div>
+<div class="kc rise" style="--i:2"><h2>Enter the <b>SECRET CODE</b></h2><div class="bx" id="bx"><i></i><i></i><i></i><i></i></div><div class="kp" id="kp"></div><small id="m">Hint: The year you were born.</small></div>
 </main><script src="config.js"></script><script src="common.js"></script><script>
 const col=$('col'),m=$('m');
 ast('collage',s=>{if(s)col.innerHTML=`<img src="${s}" alt="">`;else CFG.polaroids.slice(0,3).forEach((p,i)=>{const f=document.createElement('i');f.style.cssText=`left:${i*28}%;top:${[4,34,14][i]}%;rotate:${[-8,5,-3][i]}deg;z-index:${i}`;f.innerHTML='<img alt="">';pic(p.src,i,u=>f.firstChild.src=u);col.appendChild(f)})});

@@ -1,15 +1,20 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Upload check</title><link rel="stylesheet" href="common.css"><style>
 body{--ink:#2a1c10;--hd:#b0486a;background:#f6efe3;font-family:'Outfit',sans-serif}main{justify-content:flex-start;text-align:left}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.8rem;width:100%}.c{background:#fff;border-radius:10px;padding:.6rem;font-size:.95rem;box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
-.c img{width:100%;height:96px;object-fit:contain;background:#f1ebe0;border-radius:6px}.ok{color:#117a3a;font-weight:700}.no{color:#c0392b;font-weight:700}.wn{color:#b9770e;font-weight:700}h3{margin:1rem 0 .2rem}</style></head><body data-gate="1" data-p="0"><main>
-<h1 style="font-size:2.6rem">Upload check</h1><p class="cap">Green = found. Red = missing, so a stand-in is used. Under each found picture you also see its size, with advice if it is too big for a phone. File names are in photos/UPLOAD-THESE.txt, videos/README.txt and assets/UPLOAD-THESE.txt.</p><div id="out" style="width:100%"></div></main>
+.c img{width:100%;height:96px;object-fit:contain;background:#f1ebe0;border-radius:6px}.ok{color:#117a3a;font-weight:700}.no{color:#c0392b;font-weight:700}.wn{color:#b9770e;font-weight:700}h3{margin:1rem 0 .2rem}</style><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7ecd2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+</head><body data-gate="1" data-p="0"><main>
+<h1 style="font-size:2.6rem">Upload check</h1><p class="cap">Green = found. Red = missing, so a stand-in is used. Orange = found but worth a look (too big, or still my stand-in). Under each found picture you also see its size, with advice if it is too big for a phone. File names are in photos/UPLOAD-THESE.txt, videos/README.txt and assets/UPLOAD-THESE.txt.</p><div id="out" style="width:100%"></div></main>
 <script src="config.js"></script><script src="common.js"></script><script>
+const STAND={"8.jpg":24358,"bd.jpg":138597,"button.png":23131,"creep sign.jpg":30194,"fairies_world.jpg":114978,"fairyy22.jpg":120888,"footer.jpg":12390,"horror2.jpg":173550,"img1.jpg":24520,"img2.jpg":25583,"img3.jpg":23789,"img4.jpg":24472,"img5.jpg":24764,"img6.jpg":24348,"img7.jpg":23208,"img9.jpg":22805,"msg1.jpg":15351,"msg10.jpg":13987,"msg11.jpg":13261,"msg12.jpg":16312,"msg14.jpg":13446,"msg2.jpg":15069,"msg3.jpg":15899,"msg4.jpg":14046,"msg5.jpg":12614,"msg6.jpg":14086,"msg7.jpg":14326,"msg9.jpg":12745,"next4.gif":13586,"wish.jpg":98394};   /* byte sizes of the drawn stand-ins in the assets folder */
 const KB=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
 /* size report: how big each picture is, with advice when it is too heavy for a phone (or for GitHub's upload page) */
 const sz=(d,s,w,h,vid)=>{const set=b=>{const gif=/\.gif$/i.test(s);let c='ok',t='good size';
   if(vid){if(b>25*1048576){c='no';t="over 25 MB: GitHub's website refuses it, make the video smaller"}else if(b>12*1048576){c='wn';t='quite big, a shorter or smaller video loads faster'}}
   else{const warn=gif?1.2e6:7e5,bad=gif?3e6:2e6;if(b>bad){c='no';t='too heavy: resize to about 1600 px wide'}else if(b>warn||w>3000){c='wn';t='a little heavy: about 1600 px wide is plenty'}}
-  const e=document.createElement('div');e.className=c;e.style.fontSize='.82rem';e.textContent=(w?w+'×'+h+' · ':'')+KB(b)+' · '+t;d.appendChild(e)};
+  const nm=decodeURIComponent(s.split('/').pop());if(!vid&&STAND[nm]===b){c='wn';t='still my drawn stand-in: upload your own picture with this name'}
+ const e=document.createElement('div');e.className=c;e.style.fontSize='.82rem';e.textContent=(w?w+'×'+h+' · ':'')+KB(b)+' · '+t;d.appendChild(e)};
   fetch(s,{method:'HEAD'}).then(r=>+r.headers.get('content-length')||0).then(n=>n?n:fetch(s).then(r=>r.blob()).then(b=>b.size)).then(set).catch(()=>{})};
 const G={};const add=(g,n,s,vid)=>(G[g]=G[g]||[]).push([n,s,vid]);
 CFG.polaroids.forEach((p,i)=>add('Her photos (polaroids)','polaroid '+(i+1),p.src));
@@ -18,6 +23,12 @@ const sb=CFG.scrapbook;add('Her photos (scrapbook)','scrap notebook',sb.notebook
 add('Music tape video','music tape video',CFG.tape.video,1);
 ['horror2.jpg','creep sign.jpg','fairyy22.jpg','fairies_world.jpg','button.png','wish.jpg','footer.jpg','msg1.jpg','msg2.jpg','msg3.jpg','msg4.jpg','msg5.jpg','msg6.jpg','msg7.jpg','msg9.jpg','msg10.jpg','msg11.jpg','msg12.jpg','msg14.jpg','next4.gif','bd.jpg','img1.jpg','img2.jpg','img3.jpg','img4.jpg','img5.jpg','img6.jpg','img7.jpg','8.jpg','img9.jpg'].forEach(f=>add('Spooky, fairy, message and picture pages (assets folder)',f,'assets/'+f));
 Object.entries(CFG.assets).forEach(([k,v])=>add('Artwork',k,v));
+/* before you send it: the settings in config.js that she will notice */
+{const h=document.createElement('h3');h.textContent='Before you send it (config.js)';$('out').appendChild(h);const w=document.createElement('div');w.className='g';$('out').appendChild(w);
+ const row=(n,v,c,t)=>{const d=document.createElement('div');d.className='c';d.innerHTML=`<b>${n}</b><br><small>${v}</small><br><span class="${c}">${t}</span>`;w.appendChild(d)};
+ row('her name',CFG.to||'(empty)',CFG.to?'ok':'no',CFG.to?'✓ set':'✕ missing');
+ row('your name in the letters',CFG.from||'(empty)',CFG.from?'ok':'no',CFG.from?'✓ set: change `from` in config.js if she calls you something else':'✕ missing');
+ row('friends since',CFG.friendsSince||'(empty)',CFG.friendsSince?'ok':'no',CFG.friendsSince?'✓ set':'✕ missing');}
 Object.entries(G).forEach(([g,L])=>{const h=document.createElement('h3');h.textContent=g;$('out').appendChild(h);const w=document.createElement('div');w.className='g';$('out').appendChild(w);
  L.forEach(([n,s,vid])=>{const d=document.createElement('div');d.className='c';d.innerHTML=(vid?'<div style="height:96px;display:grid;place-items:center;background:#f1ebe0;border-radius:6px">🎞</div>':'<img alt="">')+`<b>${n}</b><br><small>${s}</small><br><span>checking…</span>`;w.appendChild(d);
   const sp=d.querySelector('span'),good=()=>{sp.className='ok';sp.textContent='✓ found'},bad=()=>{sp.className='no';sp.textContent='✕ missing'};

@@ -8,7 +8,7 @@ FILES
   common.css      colours, fonts, buttons and the background for every theme
   common.js       shared engine: page changes, auto-advance bar, handwriting pen, roses, keypad, helpers
   motion.js       extra polish: tap sparkles, next-page prefetch, keyboard help, "never stuck" helpers
-  config.js       EVERYTHING you may want to change: names, dates, photo names, captions, questions, texts
+  config.js       EVERYTHING you may want to change: names, dates, photo names, captions, texts
   photos/         her photos (her1.jpg ...), together.jpg, and the artwork made for you (see UPLOAD-THESE.txt)
   videos/         the music tape video (see README.txt inside)
   assets/         pictures for the spooky, fairy, message and picture pages (see UPLOAD-THESE.txt inside)
@@ -16,15 +16,13 @@ FILES
 
 THINGS TO SET IN config.js
   from            your name
-  whatsapp        your WhatsApp number with country code, digits only (for example 919876543210)
   friendsSince    2024-06-15
   photos / polaroids   the compliment written under each picture
-  qa              the questions she answers on the "Your turn" page
   Any photo path may also be a full web link (https://...), so photos can come from other web pages.
 
 THE ORDER OF THE JOURNEY
   common.js -> FLOW. Move a name in that list to move a page. Pages that are not in the list
-  (cinema, postcard, garden, notebook, tape) open from the gift box and have a Back button.
+  (cinema, postcard, garden, giftpic, tape) open from the gift box and have a Back button.
 
 HOW THE PAGES MOVE ON BY THEMSELVES
   A thin bar at the bottom fills and the next page opens. The round button pauses it, and it also
@@ -33,13 +31,6 @@ HOW THE PAGES MOVE ON BY THEMSELVES
   few quiet seconds, then carry on from wherever she is. Pages that need a tap (door, band, sealed letters, gift box)
   play the next step by themselves if she does nothing for about 15 seconds. Locks (secret code,
   passkey) always wait for her.
-
-HOW HER ANSWERS REACH YOU
-  A website cannot send a WhatsApp message on its own. When she finishes, the button builds ONE picture
-  with every question, answer and photo, then opens the phone's share sheet (she picks WhatsApp and your
-  chat). On a computer the picture is saved, the text is copied and WhatsApp opens with the text ready.
-  config.js -> answersEndpoint can also post the text to a form service (Formspree, Web3Forms) so you
-  get a copy by email.
 
 TIPS
   Keep each photo under about 1.5 MB and each video under 50 MB so pages load quickly.
@@ -68,5 +59,19 @@ HOW THE PICTURES ARE SIZED (so any picture you upload looks right on a phone and
 NEVER STUCK
   If she does nothing, every page carries on by itself after a while (the scary page after about 80 seconds, the sign and the fairy
   pages after about 45), including the pages that wait for taps: the yes / no page answers yes, the gift box opens the gift photo,
-  the questions page is skipped, the promises are ticked and signed, the balloons pop, the six cards open. Only the two secret codes
+  the promises are ticked and signed, the balloons pop, the six cards open. Only the two secret codes
   (2007 and 1901) wait for her, because they are locks. As soon as she touches the screen, the waiting starts again.
+
+BEFORE YOU SEND IT
+  1. Open check.html on your site. The top block shows the settings she will notice (the names and dates), the rest
+     shows every picture: green = found, orange = found but worth a look (too big, or still my drawn stand-in), red = missing.
+  2. The finale shows the photo of the two of you under the last message if photos/together.jpg exists (nothing shows if it does not).
+
+SMALL THINGS THAT ARE ALREADY LOOKED AFTER
+  Private: every page asks search engines not to list it (noindex) and robots.txt says the same.
+  Sharing: the link shows a short title and description when you send it in a chat.
+  The tab and the phone's address bar use the page colour, and a small flower is the icon.
+  A phone set to "reduce motion" gets calmer pages (no falling petals); the journey still moves on by itself.
+  If a browser blocks storage, the journey still opens instead of going blank.
+  A page that does not exist shows a friendly 404 page with a way back to the start.
+  Tappable pictures can also be reached with a keyboard or a screen reader.

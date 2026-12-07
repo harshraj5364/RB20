@@ -53,7 +53,11 @@ body[data-bg=door] .cap{font-size:1.25rem!important;color:#dbe9e3!important}
 .lines span{font-size:1.05rem!important;color:#2e2218!important}.cd h3{font-size:1.7rem!important}
 .op{font-size:1.7rem!important}.qb h3{font-size:2.4rem!important}#ts{font-size:clamp(2rem,4.8vw,3.2rem)!important}
 .fr h3{font-size:2rem!important}.bk p{font-size:1.5rem!important;color:#1f3a30!important}
-</style></head><body data-bg="graph" data-p="0"><main>
+html,body,main{overflow-anchor:none}   /* the browser must not push the page past the top of the letter when it opens */
+</style><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7ecd2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+</head><body data-bg="graph" data-p="0"><main>
 <p class="cap rise" id="hint">something has arrived for you… tap the envelope</p>
 <article class="sheet" id="sh"><div class="stk">🎈<b id="ag">20</b></div><span class="hs">❤️</span><span class="hs">❤️</span><h3>Happy Birthday</h3><div id="L">
 <p>Dear Riya,</p>
@@ -77,6 +81,12 @@ let st=0;
 ev.onclick=e=>{
  if(st==0){st=1;ev.classList.add('f');hn.textContent='now tap the little seal';$('tt2').textContent='CLICK SEAL TO OPEN';return}
  if(st==1&&e.target.closest('#wx')){st=2;ev.classList.add('op');$('tt2').remove();hn.textContent='shhh… read it as it is written ✿';
-  setTimeout(()=>{sh.classList.add('in');SC.show(sh)},900);
+  setTimeout(()=>{sh.classList.add('in');sh.scrollTop=0;L.scrollTop=0;
+  const top=()=>{let t=0;for(let e=sh;e;e=e.offsetParent)t+=e.offsetTop;return t};
+  const place=()=>scrollTo({top:Math.max(0,top()-Math.round(innerHeight*.12)),behavior:'instant'});
+  const r=sh.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)place();      /* the first lines are visible at once */
+  SC.show(sh);
+  setTimeout(()=>{if(sh.getBoundingClientRect().top<0)place()},1900)                 /* and again once the letter has settled */
+},900);
   setTimeout(()=>document.fonts.ready.then(()=>{tip.hidden=false;write(L,()=>{tip.hidden=true;nx.classList.add('show');setTimeout(()=>auto(14000),2500)})}),2600)}};
 </script><script src="motion.js"></script></body></html>

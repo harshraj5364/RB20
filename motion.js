@@ -91,12 +91,19 @@
       if (typeof st === 'undefined') return;
       if (st === 0) $('ev').click(); else if (st === 1 && $('wx')) $('wx').click();
     });
+    /* the tappable pictures can also be reached with a keyboard or read by a screen reader */
+    [['#kn', 'Knock on the door'], ['#gb', 'Open the gift'], ['#ev', 'Open the envelope'], ['#wx', 'Break the seal'], ['.fc', 'Open the card']].forEach(function (p) {
+      document.querySelectorAll(p[0]).forEach(function (e) {
+        if (e.tagName === 'BUTTON') return;
+        e.setAttribute('role', 'button'); if (!e.hasAttribute('tabindex')) e.tabIndex = 0;
+        if (!e.getAttribute('aria-label') && !e.textContent.trim()) e.setAttribute('aria-label', p[1]);
+        e.addEventListener('keydown', function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); e.click(); } });
+      });
+    });
     /* the yes / no question: the "No" button runs away, so after a while the answer is yes */
     if ($('yes') && $('no')) idle(22000, function () { $('yes').click(); });
     /* the gift box: if nothing was opened, open the gift photo */
     if ($('i4') && $('i1')) idle(40000, function () { if (!sessionStorage.getItem('gseen')) $('i4').click(); });
-    /* the questions: nobody answers for a long time, so the page is skipped (typing counts as being busy) */
-    if ($('qq') && $('ans') && $('sk')) idle(100000, function () { if (!$('sk').hidden) $('sk').click(); });
     /* the promises: ticked and signed one by one, then the page moves on */
     if ($('sg2') && $('nb') && typeof ck !== 'undefined') {
       var signed = 0;

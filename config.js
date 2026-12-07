@@ -3,9 +3,6 @@ const CFG={
   to:'Riya',
   from:'Harsh',                          // your name, used on letters and signs
   friendsSince:'2024-06-15',             // drives "friends for N days"
-  instagram:'https://www.instagram.com/harsh__.0201/',   // only used for reference now
-  whatsapp:'',                           // YOUR WhatsApp number with country code, digits only, e.g. '919876543210'
-  answersEndpoint:'',                    // optional: a Formspree / Web3Forms URL if you also want her answers by email
   passkey:'1901',                        // her birthday, day then month
   /* HER photos are photos/her1.jpg ... her15.jpg. The only photo of the two of you is photos/together.jpg */
   together:{src:'photos/together.jpg',title:'A wish that came true',
@@ -20,7 +17,6 @@ const CFG={
   scrapbook:{notebook:'photos/her13.jpg',frame:'photos/her14.jpg',bow:'photos/her15.jpg',note:'photos/her2.jpg',
     film:['photos/her1.jpg','photos/her2.jpg','photos/her3.jpg','photos/her4.jpg','photos/her5.jpg']},
   tape:{video:'videos/tape.mp4',title:'Our song'},    // the music tape on the gift-box page
-  qa:['What is your favourite thing that you own?','What is the most expensive thing you have ever bought?','What is your favourite place in the whole world?','What is your favourite food?','Which song is on repeat for you these days?','What is one dream you want to come true?','What always makes you smile, no matter what?','Anything else you want to tell me?'],
   timeline:[
     {h:'Class 9',t:'She joined my school. We were in the same class and never said a word, like total strangers.'},
     {h:'15 June 2024',t:'School was behind us after the 10th, and somehow we finally started talking. That was the day we became friends.'},
@@ -42,7 +38,7 @@ const CFG={
   assets:{                               // artwork in the photos folder (the ones marked "made for you" are already included)
     collage:'photos/collage.png',rose1:'photos/rose-1.png',rose2:'photos/rose-2.png',rose3:'photos/rose-3.png',
     dried:'photos/dried-rose.png',fromme:'photos/fromme-art.png',locket:'photos/locket.png',cover:'photos/cover-scene.png',
-    cat:'photos/cat-flower.png',catOrange:'photos/cat-orange.png',catWhite:'photos/cat-white.png',catGarden:'photos/cat-garden.png',catTulips:'photos/cat-tulips.png',
+    cat:'photos/cat-flower.png',catOrange:'photos/cat-orange.png',catWhite:'photos/cat-white.png',catGarden:'photos/cat-garden.png',
     camera:'photos/camera.png',letters:'photos/letters.png',bouquetWhite:'photos/bouquet-white.png',gifts:'photos/gifts.png',bow:'photos/bow-red.png',plush:'photos/plush.png',cassette:'photos/cassette.png',
     sunBouquet:'photos/sunflower-bouquet.png',garden:'photos/garden.jpg',poinsettia:'photos/poinsettia.png',star:'photos/star.png',cupcake:'photos/cupcake.png',dog:'photos/dog.png'
   }

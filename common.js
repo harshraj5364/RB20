@@ -1,8 +1,10 @@
 const R=(a,b)=>a+Math.random()*(b-a),P=a=>a[Math.random()*a.length|0],B=document.body,$=i=>document.getElementById(i);
 try{history.scrollRestoration='manual'}catch(e){}
+/* if the browser blocks storage (some in-app browsers do), use a temporary stand-in and keep the gate open, so nothing ever breaks */
+(()=>{try{sessionStorage.setItem('_t','1');sessionStorage.removeItem('_t')}catch(e){const m={riya:'1'},f={getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},clear:()=>{for(const k in m)delete m[k]}};try{Object.defineProperty(window,'sessionStorage',{value:f,configurable:true})}catch(x){}}})();
 if(!B.dataset.gate&&!sessionStorage.getItem('riya'))location.replace('index.html');
 /* the one list that decides the order of the journey */
-const FLOW=['index','spooky','sign','fairy','birthday','wishes','bestie','door','band','days','timeline','together','reading','promises','gift','fromme1','passkey','memories','mletter','mfinal','scrap1','scrap2','scrap3','scrap4','scrap5','scrap6','yesno','gifts','notebook','letter','balloons','page2','closing','page4'];
+const FLOW=['index','spooky','sign','fairy','birthday','wishes','bestie','door','band','days','timeline','together','reading','promises','gift','fromme1','passkey','memories','mletter','mfinal','scrap1','scrap2','scrap3','scrap4','scrap5','scrap6','yesno','gifts','letter','balloons','page2','closing','page4'];
 const ix=Math.max(0,FLOW.indexOf(location.pathname.split('/').pop().replace('.html','')||'index'));
 const nextUrl=()=>(B.dataset.next||FLOW[ix+1])+'.html';   /* pages opened from the gift box say where to go next with data-next */
 /* ---- everything that scrolls by itself shares one rule: the reader is always in charge ----
@@ -64,7 +66,7 @@ function bg(){
   const d=(i,v,a)=>`<pattern id="${i}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><rect width="6" height="6" style="fill:var(--${v},#f6b3c6);fill-opacity:.42"/><path d="M0 0V6" style="stroke:var(--pc,#a98794);stroke-width:.7;opacity:.55"/></pattern>`;
   B.insertAdjacentHTML('afterbegin',`<svg id="bg" xmlns="http://www.w3.org/2000/svg"><defs>${d('ha','f1',40)+d('hb','f2',-35)+d('hc','f2',10)}</defs>${g}</svg>`)
 }
-function petals(n,once){for(let i=0;i<n;i++){const p=document.createElement('i');p.className='pt';p.style.cssText=`left:${R(0,100)}vw;--s:${R(9,22)}px;--x:${R(-18,18)}vw;--d:${once?R(3.5,8):R(9,19)}s;animation-delay:${once?R(0,1.5):R(-19,0)}s;animation-iteration-count:${once?1:'infinite'};background:${P(['var(--f1,#f6b3c6)','var(--f2,#ffd8ab)','#fff'])}`;if(once)p.onanimationend=()=>p.remove();B.appendChild(p)}}
+function petals(n,once){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='pt';p.style.cssText=`left:${R(0,100)}vw;--s:${R(9,22)}px;--x:${R(-18,18)}vw;--d:${once?R(3.5,8):R(9,19)}s;animation-delay:${once?R(0,1.5):R(-19,0)}s;animation-iteration-count:${once?1:'infinite'};background:${P(['var(--f1,#f6b3c6)','var(--f2,#ffd8ab)','#fff'])}`;if(once)p.onanimationend=()=>p.remove();B.appendChild(p)}}
 /* handwriting engine: each word is inked left to right and a fountain pen follows */
 function write(root,done){
   const ws=[],sg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('en',{granularity:'grapheme'}):null;

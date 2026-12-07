@@ -11,6 +11,9 @@ body{--a:#fff3e2;--b:#ffdcd9;--c:#d6e0ff;--ink:#6a4a56;--hd:#e0566b;--pc:#a88a86
 @keyframes sm{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-46px)}}
 .hw{position:relative;width:min(880px,94vw);font:500 clamp(1.8rem,4vw,2.9rem)/1.8 'Caveat','Kalam',cursive;color:#5b3a78}
 .hw p{margin:0 0 .6em;visibility:hidden}
+.hw .sg{text-align:right;margin-top:.3em;font-size:.82em}
+.fp{margin:1.2rem 0 0;padding:10px 10px 30px;background:#fff;border-radius:4px;rotate:-2deg;width:min(270px,68vw);box-shadow:0 18px 36px -16px rgba(60,30,40,.5)}
+.fp img{display:block;width:100%;height:auto;max-height:46vh;object-fit:cover}
 /* readability: bigger, darker text and bigger artwork */
 .cap{font-size:clamp(1.35rem,2.8vw,1.85rem)!important;font-weight:500!important}
 body[data-bg=cream] .cap{font-size:1.3rem!important;color:#1f1710!important}
@@ -38,16 +41,25 @@ body[data-bg=door] .cap{font-size:1.25rem!important;color:#dbe9e3!important}
 .lines span{font-size:1.05rem!important;color:#2e2218!important}.cd h3{font-size:1.7rem!important}
 .op{font-size:1.7rem!important}.qb h3{font-size:2.4rem!important}#ts{font-size:clamp(2rem,4.8vw,3.2rem)!important}
 .fr h3{font-size:2rem!important}.bk p{font-size:1.5rem!important;color:#1f3a30!important}
-</style></head><body data-bg="bokeh" data-pf data-n="4" data-p="30"><main>
+</style><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7ecd2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+</head><body data-bg="bokeh" data-pf data-n="4" data-p="30"><main>
 <p class="cap rise">last page, I promise ✿</p>
 <h2 class="rise" style="--i:1">make a wish, Riya…</h2>
 <svg id="cake" class="rise" style="--i:2" viewBox="0 0 320 270"><ellipse cx="160" cy="252" rx="145" ry="13" fill="rgba(90,50,60,.13)" style="stroke:none"/><rect x="38" y="165" width="244" height="82" rx="16" fill="#ffd3de"/><rect x="72" y="108" width="176" height="62" rx="14" fill="#fff1cf"/><path d="M72 124q11 20 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0" fill="#fff"/><path d="M38 182q15.25 22 30.5 0t30.5 0 30.5 0 30.5 0 30.5 0 30.5 0 30.5 0 30.5 0" fill="#fff"/><rect x="116" y="62" width="10" height="48" rx="3" fill="#bfe3ff"/><ellipse class="fm" cx="121" cy="46" rx="6" ry="11" fill="#ffb84d"/><circle class="sm" cx="121" cy="40" r="5" fill="#9a8fa5"/><rect x="155" y="62" width="10" height="48" rx="3" fill="#ffc9dd"/><ellipse class="fm" cx="160" cy="46" rx="6" ry="11" fill="#ffb84d"/><circle class="sm" cx="160" cy="40" r="5" fill="#9a8fa5"/><rect x="194" y="62" width="10" height="48" rx="3" fill="#d6f5c8"/><ellipse class="fm" cx="199" cy="46" rx="6" ry="11" fill="#ffb84d"/><circle class="sm" cx="199" cy="40" r="5" fill="#9a8fa5"/></svg>
 <div class="rise" style="--i:3"><button class="btn" id="bl">blow the candles 🕯️</button></div>
-<div class="card hw" id="W" hidden><p>Happy Birthday, Riya! 🎂</p><p>May every day ahead be as bright as flowers in bloom and full of colour. Keep laughing, keep shining, just like this.</p></div>
+<div class="card hw" id="W" hidden><p>Happy Birthday, Riya! 🎂</p><p>We have met seven times so far, and every single time is a memory I keep. Here is to the eighth.</p><p>May every day ahead be as bright as flowers in bloom and full of colour. Keep laughing, keep shining, just like this.</p><p class="sg" id="sg">From, your friend</p></div>
+<figure class="fp" id="fp" hidden><img id="fpi" src="photos/together.jpg" alt="the two of us"></figure>
 <button class="next" data-to="index.html" data-hold>begin again</button>
 </main><script src="config.js"></script><script src="common.js"></script><script>
 const bl=document.getElementById('bl'),ck=document.getElementById('cake'),W=document.getElementById('W');
+document.getElementById('sg').textContent='From, your friend '+(CFG.from||'');
+/* the photo of the two of you appears under the message, but only if photos/together.jpg was uploaded */
+const fp=document.getElementById('fp'),fi=document.getElementById('fpi');
+fi.onerror=()=>fp.remove();if(fi.complete&&!fi.naturalWidth)fp.remove();
+function showPhoto(){if(!fp.isConnected)return;const go=()=>{fp.hidden=false;fp.classList.add('rise');setTimeout(()=>{if(!SC.busy())SC.show(fp)},900)};if(fi.complete&&fi.naturalWidth)go();else if(!fi.complete)fi.onload=go}
 function tune(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),N=[[392,.4],[392,.2],[440,.6],[392,.6],[523,.6],[494,1.1],[392,.4],[392,.2],[440,.6],[392,.6],[587,.6],[523,1.1],[392,.4],[392,.2],[784,.6],[659,.6],[523,.6],[494,.6],[440,.8],[698,.4],[698,.2],[659,.6],[523,.6],[587,.6],[523,1.4]];let t=a.currentTime+.1;N.forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d);t+=d})}catch(e){}}
 bl.onclick=()=>{bl.disabled=true;ck.classList.add('off');tune();petals(90,true);
-setTimeout(()=>{bl.parentNode.style.display='none';W.hidden=false;SC.show(W);(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>write(W,()=>nx.classList.add('show')))},1600)};
+setTimeout(()=>{bl.parentNode.style.display='none';W.hidden=false;SC.show(W);(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>write(W,()=>{nx.classList.add('show');showPhoto()}))},1600)};
 </script><script src="motion.js"></script></body></html>

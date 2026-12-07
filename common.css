@@ -91,3 +91,12 @@ body[data-bg=diya] .ft{color:#ffe6a8!important}
 #apx{bottom:calc(14px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px))}
 .back{top:calc(3vh + env(safe-area-inset-top,0px))}
 .next,.btn{min-height:46px}
+
+/* tapping fast on a phone never highlights text (typing fields stay selectable) */
+body,button,a,summary,label,select,[role=button],[onclick]{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+
+/* keyboard users can always see where they are */
+a:focus-visible,button:focus-visible,[role=button]:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c2185b;outline-offset:3px}
+/* people who asked their phone for less motion get calm pages (the journey still moves on by itself) */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

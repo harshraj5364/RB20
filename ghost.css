@@ -81,3 +81,7 @@ body.gx-pics::after{background-image:url(assets/bd.jpg)}
 /* the moving-on bar and its pause button: the same look as on the rest of the site */
 .gx #apb{position:fixed;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.1);z-index:98}.gx #apb i{display:block;height:100%;width:0;background:var(--hd)}
 .gx #apx{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:98;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.3);font-size:1.1rem;cursor:pointer;color:#222}
+
+/* tapping fast on a phone never highlights text (typing fields stay selectable) */
+body,button,a,summary,label,select,[role=button],[onclick]{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
