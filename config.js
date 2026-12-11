@@ -5,8 +5,10 @@ const CFG={
   friendsSince:'2024-06-15',             // drives "friends for N days"
   passkey:'1901',                        // her birthday, day then month
   /* HER photos are photos/her1.jpg ... her15.jpg. The only photo of the two of you is photos/together.jpg */
-  together:{src:'photos/together.jpg',title:'A wish that came true',
-    note:['On Diwali, I made a quiet wish: one beautiful photo of the two of us together.','Then, on the kharna of Chhath Puja, you invited me, and just like that my manifestation came true.','And in your traditional look, you were absolutely stunning.','This photo is my wish come true, and I will keep it forever.']},
+  moments:[
+    {src:'photos/temple.jpg',date:'2 January 2025',place:'Mangla Gauri Temple',tag:'My birthday',title:'The day we went to the temples',text:'It was my birthday, and we went to Vishnupad Temple and then to Mangla Gauri Temple together. You looked calm and graceful there, and the whole day felt peaceful and bright. It is one of the most precious and unforgettable moments of my life, and I still cannot put it into words.'},
+    {src:'photos/park.jpg',date:'19 January 2025',place:'The park',tag:'Your birthday',title:'A walk and a long talk',text:'It was your birthday. We had a great talk, took this photo together and walked together in the park. You looked bright and happy, exactly the way a birthday girl should, and every minute of that walk felt easy and warm.'},
+    {src:'photos/together.jpg',date:'14 November 2026',place:'Chhath Puja',tag:'The last time we met',title:'The day you invited me',text:'You invited me to Chhath Puja, and I was so happy to be there. You looked absolutely stunning in your traditional look, and the whole day felt special because you were in it. It is the last time we have met so far, and I keep it close.'}],
   gift:{src:'photos/gift.jpg',title:'A gift for you',cap:'',note:'Happy Birthday, Riya! I chose this thinking only of you. I wish you liked my gift.'},
   cinema:'photos/cinema.jpg',
   polaroids:[
@@ -23,7 +25,7 @@ const CFG={
     {h:'Best friends',t:'Somewhere along the way you became my best friend, and my favourite person to talk to.'},
     {h:'1st meeting',t:'<b>After Dussehra 2024.</b> The first time we met.'},
     {h:'2nd meeting',t:'<b>December 2024.</b> At Galaxy Restaurant, for Avni going to Chennai. That day we had a great talk between us.'},
-    {h:'3rd meeting',t:'<b>2 January 2025.</b> My birthday: we went to Vishnupad Temple and Mangalagauri Temple together. A very precious and unforgettable moment of my life, and I cannot put it into words.'},
+    {h:'3rd meeting',t:'<b>2 January 2025.</b> My birthday: we went to Vishnupad Temple and Mangla Gauri Temple together. A very precious and unforgettable moment of my life, and I cannot put it into words.'},
     {h:'4th meeting',t:'<b>19 January 2025.</b> Your birthday: we had a great talk, took a photo together and walked together in the park.'},
     {h:'5th meeting',t:'<b>16 April 2025.</b> We met again.'},
     {h:'6th meeting',t:'<b>25 October 2025.</b> We met again, and our friendship kept growing.'},

@@ -4,7 +4,7 @@ try{history.scrollRestoration='manual'}catch(e){}
 (()=>{try{sessionStorage.setItem('_t','1');sessionStorage.removeItem('_t')}catch(e){const m={riya:'1'},f={getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},clear:()=>{for(const k in m)delete m[k]}};try{Object.defineProperty(window,'sessionStorage',{value:f,configurable:true})}catch(x){}}})();
 if(!B.dataset.gate&&!sessionStorage.getItem('riya'))location.replace('index.html');
 /* the one list that decides the order of the journey */
-const FLOW=['index','spooky','sign','fairy','birthday','wishes','bestie','door','band','days','timeline','together','reading','promises','gift','fromme1','passkey','memories','mletter','mfinal','scrap1','scrap2','scrap3','scrap4','scrap5','scrap6','yesno','gifts','letter','balloons','page2','closing','page4'];
+const FLOW=['index','spooky','sign','fairy','birthday','wishes','bestie','door','band','days','timeline','moments','reading','promises','gift','fromme1','passkey','memories','mletter','mfinal','scrap1','scrap2','scrap3','scrap4','scrap5','scrap6','yesno','gifts','letter','balloons','page2','closing','page4'];
 const ix=Math.max(0,FLOW.indexOf(location.pathname.split('/').pop().replace('.html','')||'index'));
 const nextUrl=()=>(B.dataset.next||FLOW[ix+1])+'.html';   /* pages opened from the gift box say where to go next with data-next */
 /* ---- everything that scrolls by itself shares one rule: the reader is always in charge ----
@@ -154,7 +154,7 @@ function flow(minMs){
   if(document.documentElement.scrollHeight>innerHeight+60)autoScroll(0,2600,()=>auto(Math.max(5000,read*.4)));else auto(read);
 }
 /* museum progress row */
-const prog=n=>{document.querySelector('main').insertAdjacentHTML('beforeend',`<div class="pr">${['🧶','📅','🧭','🪔','✉️','✍️'].map((e,i)=>`<i class="${i<n?'on':''}${i==n-1?' cur':''}">${e}</i>`).join('')}</div><small class="ft">Made for Riya · 19 January</small>`)};
+const prog=n=>{document.querySelector('main').insertAdjacentHTML('beforeend',`<div class="pr">${['🧶','📅','🧭','📸','✉️','✍️'].map((e,i)=>`<i class="${i<n?'on':''}${i==n-1?' cur':''}">${e}</i>`).join('')}</div><small class="ft">Made for Riya · 19 January</small>`)};
 if(B.dataset.pf!==undefined)bg();
 petals(B.dataset.p===undefined?18:+B.dataset.p);
 document.querySelectorAll('[data-s]').forEach(split);

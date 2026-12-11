@@ -9,7 +9,7 @@ FILES
   common.js       shared engine: page changes, auto-advance bar, handwriting pen, roses, keypad, helpers
   motion.js       extra polish: tap sparkles, next-page prefetch, keyboard help, "never stuck" helpers
   config.js       EVERYTHING you may want to change: names, dates, photo names, captions, texts
-  photos/         her photos (her1.jpg ...), together.jpg, and the artwork made for you (see UPLOAD-THESE.txt)
+  photos/         her photos (her1.jpg ...), temple.jpg, park.jpg, together.jpg, and the artwork made for you (see UPLOAD-THESE.txt)
   videos/         the music tape video (see README.txt inside)
   assets/         pictures for the spooky, fairy, message and picture pages (see UPLOAD-THESE.txt inside)
   check.html      shows which photos, videos and artwork were found

@@ -18,7 +18,7 @@ const sz=(d,s,w,h,vid)=>{const set=b=>{const gif=/\.gif$/i.test(s);let c='ok',t=
   fetch(s,{method:'HEAD'}).then(r=>+r.headers.get('content-length')||0).then(n=>n?n:fetch(s).then(r=>r.blob()).then(b=>b.size)).then(set).catch(()=>{})};
 const G={};const add=(g,n,s,vid)=>(G[g]=G[g]||[]).push([n,s,vid]);
 CFG.polaroids.forEach((p,i)=>add('Her photos (polaroids)','polaroid '+(i+1),p.src));
-add('Together photo','your photo together',CFG.together.src);add('Gift photo','the gift you sent her',CFG.gift.src);add('Her photos (other)','cinema',CFG.cinema);
+CFG.moments.forEach((m,i)=>add('Three moments',['temple, 2 January 2025','park, 19 January 2025','Chhath Puja, 14 November 2026'][i],m.src));add('Gift photo','the gift you sent her',CFG.gift.src);add('Her photos (other)','cinema',CFG.cinema);
 const sb=CFG.scrapbook;add('Her photos (scrapbook)','scrap notebook',sb.notebook);add('Her photos (scrapbook)','scrap frame',sb.frame);add('Her photos (scrapbook)','scrap bow',sb.bow);sb.film.forEach((s,i)=>add('Her photos (film strip)','film strip '+(i+1),s));add('Her photos (scrapbook)','scrap note picture',sb.note);
 add('Music tape video','music tape video',CFG.tape.video,1);
 ['horror2.jpg','creep sign.jpg','fairyy22.jpg','fairies_world.jpg','button.png','wish.jpg','footer.jpg','msg1.jpg','msg2.jpg','msg3.jpg','msg4.jpg','msg5.jpg','msg6.jpg','msg7.jpg','msg9.jpg','msg10.jpg','msg11.jpg','msg12.jpg','msg14.jpg','next4.gif','bd.jpg','img1.jpg','img2.jpg','img3.jpg','img4.jpg','img5.jpg','img6.jpg','img7.jpg','8.jpg','img9.jpg'].forEach(f=>add('Spooky, fairy, message and picture pages (assets folder)',f,'assets/'+f));
