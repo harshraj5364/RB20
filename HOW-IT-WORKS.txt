@@ -75,3 +75,13 @@ SMALL THINGS THAT ARE ALREADY LOOKED AFTER
   If a browser blocks storage, the journey still opens instead of going blank.
   A page that does not exist shows a friendly 404 page with a way back to the start.
   Tappable pictures can also be reached with a keyboard or a screen reader.
+
+NEW TOUCHES TO AMAZE HER
+  stars.html (Look up)   just before the closing words: one star for each meeting in the timeline, lit one by one and joined by a line,
+                         a shooting star, and one empty star waiting for the next time. She can tap any star to read that day.
+                         It follows the timeline by itself: add one more meeting there and one more star appears.
+  The finale             pastel fireworks when the candles go out, and a smaller show when the message is finished.
+  The ribbon             a thin line at the very top of every page shows how far through the journey she is.
+  Little taps            phones that allow it give a tiny buzz on the keypad, when a balloon pops, when a star is tapped and when the candles go out.
+  Nicer lines of text    headings and paragraphs break so that no lonely word is left at the end of a line.
+  People who asked their phone for less motion get no fireworks, no falling petals and no shooting star; everything else still works.

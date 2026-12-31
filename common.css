@@ -100,3 +100,11 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 a:focus-visible,button:focus-visible,[role=button]:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c2185b;outline-offset:3px}
 /* people who asked their phone for less motion get calm pages (the journey still moves on by itself) */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* the journey ribbon */
+#jr{position:fixed;top:0;left:0;right:0;height:4px;z-index:94;pointer-events:none;background:rgba(0,0,0,.05)}
+#jr i{display:block;position:relative;height:100%;width:0;border-radius:0 4px 4px 0;background:linear-gradient(90deg,#ff8fb8,#ffb86b,#ffe29a);box-shadow:0 0 10px rgba(255,170,120,.7);transition:width 1.8s cubic-bezier(.22,.8,.3,1)}
+#jr i::after{content:"";position:absolute;right:-4px;top:-2px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(255,190,120,.9)}
+/* lines of text break more gracefully (no lonely last word) */
+h1,h2,h3,.cap{text-wrap:balance}
+p{text-wrap:pretty}

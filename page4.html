@@ -41,10 +41,11 @@ body[data-bg=door] .cap{font-size:1.25rem!important;color:#dbe9e3!important}
 .lines span{font-size:1.05rem!important;color:#2e2218!important}.cd h3{font-size:1.7rem!important}
 .op{font-size:1.7rem!important}.qb h3{font-size:2.4rem!important}#ts{font-size:clamp(2rem,4.8vw,3.2rem)!important}
 .fr h3{font-size:2rem!important}.bk p{font-size:1.5rem!important;color:#1f3a30!important}
+#fw{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}   /* the fireworks sit behind the card */
 </style><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f7ecd2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
-</head><body data-bg="bokeh" data-pf data-n="4" data-p="30"><main>
+</head><body data-bg="bokeh" data-pf data-n="4" data-p="30"><canvas id="fw" aria-hidden="true"></canvas><main>
 <p class="cap rise">last page, I promise ✿</p>
 <h2 class="rise" style="--i:1">make a wish, Riya…</h2>
 <svg id="cake" class="rise" style="--i:2" viewBox="0 0 320 270"><ellipse cx="160" cy="252" rx="145" ry="13" fill="rgba(90,50,60,.13)" style="stroke:none"/><rect x="38" y="165" width="244" height="82" rx="16" fill="#ffd3de"/><rect x="72" y="108" width="176" height="62" rx="14" fill="#fff1cf"/><path d="M72 124q11 20 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0" fill="#fff"/><path d="M38 182q15.25 22 30.5 0t30.5 0 30.5 0 30.5 0 30.5 0 30.5 0 30.5 0 30.5 0" fill="#fff"/><rect x="116" y="62" width="10" height="48" rx="3" fill="#bfe3ff"/><ellipse class="fm" cx="121" cy="46" rx="6" ry="11" fill="#ffb84d"/><circle class="sm" cx="121" cy="40" r="5" fill="#9a8fa5"/><rect x="155" y="62" width="10" height="48" rx="3" fill="#ffc9dd"/><ellipse class="fm" cx="160" cy="46" rx="6" ry="11" fill="#ffb84d"/><circle class="sm" cx="160" cy="40" r="5" fill="#9a8fa5"/><rect x="194" y="62" width="10" height="48" rx="3" fill="#d6f5c8"/><ellipse class="fm" cx="199" cy="46" rx="6" ry="11" fill="#ffb84d"/><circle class="sm" cx="199" cy="40" r="5" fill="#9a8fa5"/></svg>
@@ -60,6 +61,20 @@ const fp=document.getElementById('fp'),fi=document.getElementById('fpi');
 fi.onerror=()=>fp.remove();if(fi.complete&&!fi.naturalWidth)fp.remove();
 function showPhoto(){if(!fp.isConnected)return;const go=()=>{fp.hidden=false;fp.classList.add('rise');setTimeout(()=>{if(!SC.busy())SC.show(fp)},900)};if(fi.complete&&fi.naturalWidth)go();else if(!fi.complete)fi.onload=go}
 function tune(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),N=[[392,.4],[392,.2],[440,.6],[392,.6],[523,.6],[494,1.1],[392,.4],[392,.2],[440,.6],[392,.6],[587,.6],[523,1.1],[392,.4],[392,.2],[784,.6],[659,.6],[523,.6],[494,.6],[440,.8],[698,.4],[698,.2],[659,.6],[523,.6],[587,.6],[523,1.4]];let t=a.currentTime+.1;N.forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d);t+=d})}catch(e){}}
-bl.onclick=()=>{bl.disabled=true;ck.classList.add('off');tune();petals(90,true);
-setTimeout(()=>{bl.parentNode.style.display='none';W.hidden=false;SC.show(W);(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>write(W,()=>{nx.classList.add('show');showPhoto()}))},1600)};
+/* pastel fireworks: a show when the candles go out, and a smaller one when the message is finished */
+function fireworks(ms){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.getElementById('fw'),x=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);let W=0,H=0;
+  const size=()=>{W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr};size();
+  const parts=[],cols=['#ff8fb8','#ffd166','#9be7c4','#a5b4ff','#ffb3a7','#fff1a8'];
+  const burst=()=>{const cx=(.15+Math.random()*.7)*W,cy=(.1+Math.random()*.4)*H,c=cols[Math.random()*cols.length|0];for(let i=0;i<46;i++){const a=i/46*Math.PI*2+Math.random()*.2,v=(2+Math.random()*3.2)*dpr;parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}};
+  const t0=performance.now();let next=0;
+  const tick=n=>{const t=n-t0;
+    x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+    if(t<ms&&t>=next){burst();next=t+520+Math.random()*420}
+    for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045*dpr;p.vx*=.985;p.vy*=.985;p.l-=.012;if(p.l<=0){parts.splice(i,1);continue}x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.8*dpr,0,7);x.fill()}
+    x.globalAlpha=1;if(t<ms||parts.length)requestAnimationFrame(tick);else x.clearRect(0,0,W,H)};
+  requestAnimationFrame(tick)}
+bl.onclick=()=>{bl.disabled=true;ck.classList.add('off');tune();buzz([40,60,40]);fireworks(9000);petals(90,true);
+setTimeout(()=>{bl.parentNode.style.display='none';W.hidden=false;SC.show(W);(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>write(W,()=>{nx.classList.add('show');showPhoto();fireworks(4500)}))},1600)};
 </script><script src="motion.js"></script></body></html>

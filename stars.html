@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Look up</title><link rel="stylesheet" href="common.css"><style>
+body[data-bg=sky]{--tc:#0b0a24;--ink:#eef0ff;--hd:#ffd9a8;background:radial-gradient(120% 70% at 50% 0%,#33307f 0%,#1b1850 45%,#0b0a24 100%) fixed;color:var(--ink)}
+#fx{position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none;overflow:hidden}
+.st{position:absolute;border-radius:50%;background:#fff;opacity:.8;animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15;transform:scale(.7)}to{opacity:.95;transform:scale(1.15)}}
+.ss{position:absolute;top:10%;left:-30%;width:170px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff 70%,#ffe9b8);rotate:24deg;opacity:0}
+.ss.go{animation:shoot 1.7s ease-in forwards}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}100%{opacity:0;transform:translate(150vw,68vh)}}
+body[data-bg=sky] main{gap:.7rem}
+body[data-bg=sky] .cap{color:#c9c4ff}
+body[data-bg=sky] h2{color:#fff}
+body[data-bg=sky] mark.m{color:#ffd9a8}
+#sky{position:relative;width:min(520px,94vw);height:clamp(260px,40vh,420px);margin:.2rem auto}
+#sky svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+#sky line{stroke:rgba(255,230,190,.6);stroke-width:1.4;stroke-dasharray:4 5;opacity:0;transition:opacity 1.2s}
+#sky line.on{opacity:1}
+.sb{position:absolute;translate:-50% -50%;width:56px;height:56px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;color:#fff;-webkit-tap-highlight-color:transparent}
+.sb b{font:800 34px/1 'Outfit',sans-serif;opacity:.3;filter:grayscale(1);transition:opacity .9s,filter .9s,transform .9s}
+.sb i{position:absolute;bottom:-4px;font:700 12px/1 'Outfit',sans-serif;font-style:normal;color:#ffe9c9;opacity:0;transition:opacity .9s}
+.sb.on b{opacity:1;filter:none;color:#ffe29a;text-shadow:0 0 12px #ffd26a,0 0 28px rgba(255,200,90,.7)}
+.sb.on i{opacity:1}
+.sb.cur b{animation:pulse 1.5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.24)}}
+.sb.eighth b{color:transparent;-webkit-text-stroke:1.6px rgba(255,233,201,.75);opacity:0}
+.sb.eighth.on b{opacity:1;filter:none;text-shadow:none}
+#cd{width:min(520px,94vw);min-height:9.6rem;text-align:left;padding:1rem 1.2rem;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:20px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -22px rgba(0,0,0,.7)}
+#cdh{display:block;font:800 .8rem 'Outfit',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd9a8;margin-bottom:.45rem}
+#cdt{margin:0;font:400 1.2rem/1.5 'Outfit',sans-serif;color:#eef0ff}
+body[data-bg=sky] .next{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,233,201,.65);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0a24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+</head><body data-bg="sky" data-p="0"><main>
+<p class="cap">look up for a second ✿</p>
+<h2 id="hd">Seven meetings, <mark class="m">seven stars</mark>.</h2>
+<div id="sky" role="group" aria-label="Seven stars, one for each time we met, and one more waiting"></div>
+<div id="cd" aria-live="polite"><span id="cdh">tap a star</span><p id="cdt">Each star is one of the days we met.</p></div>
+<button class="next" data-hold>turn the page</button>
+</main>
+<script src="config.js"></script><script src="common.js"></script><script>
+(()=>{
+const M=CFG.timeline.filter(e=>/meeting$/i.test(e.h));                      /* the seven meetings, from the timeline */
+const info=i=>{const m=/^<b>(.*?)\.?<\/b>\s*(.*)$/.exec(M[i].t)||[0,'',M[i].t];return{h:M[i].h,date:m[1],body:m[2]}};
+const n=M.length,NW=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'],OR=['zeroth','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'];
+const nth=OR[n+1]||'next';   /* one more meeting added to the timeline adds one more star by itself */
+$('hd').innerHTML=(NW[n]||n)+' meetings, <mark class="m">'+((NW[n]||n)+'').toLowerCase()+' stars</mark>.';
+const P=n==7?[[8,70],[22,28],[36,74],[50,26],[63,72],[76,30],[88,70],[93,22]]:[...Array(n+1)].map((_,i)=>[8+i*(85/n),i%2?28:72]);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the sky */
+const fx=document.createElement('div');fx.id='fx';fx.setAttribute('aria-hidden','true');let h='';
+for(let i=0;i<70;i++){const s=(Math.random()*2.4+.8).toFixed(1);h+=`<i class="st" style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*3).toFixed(2)}s;animation-duration:${(2+Math.random()*3).toFixed(2)}s"></i>`}
+fx.innerHTML=h+'<i class="ss" id="ss"></i>';document.body.prepend(fx);
+/* the seven stars, the lines between them, and the eighth that is still empty */
+let svg='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+for(let i=1;i<P.length;i++)svg+=`<line id="ln${i}" x1="${P[i-1][0]}" y1="${P[i-1][1]}" x2="${P[i][0]}" y2="${P[i][1]}" vector-effect="non-scaling-stroke"/>`;
+$('sky').innerHTML=svg+'</svg>'+P.map((p,i)=>{const lab=i<M.length?'Star '+(i+1)+', '+info(i).date:'The '+nth+' star, still to come';return`<button class="sb${i==M.length?' eighth':''}" style="left:${p[0]}%;top:${p[1]}%" data-i="${i}" aria-label="${lab}"><b>✦</b><i>${i+1}</i></button>`}).join('');
+const S=[...document.querySelectorAll('.sb')],cdh=$('cdh'),cdt=$('cdt');
+const say=(a,b)=>{cdh.textContent=a;cdt.textContent=b};
+const lightTo=i=>{S.forEach((s,k)=>{s.classList.toggle('on',k<=i);s.classList.toggle('cur',k==i&&i<M.length);if(k>0)$('ln'+k).classList.toggle('on',k<=i)})};
+const shoot=()=>{if(reduce)return;const e=$('ss');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')};
+let step=-1,tm=0,done=0;
+const show=i=>{const d=info(i);lightTo(i);say(d.h+' · '+d.date,d.body)};
+const last=()=>{if(done)return;done=1;lightTo(M.length);say('the '+nth,'And one more star is waiting for the '+nth+' time we meet. Make a wish on it.');shoot();setTimeout(()=>{nx.classList.add('show');auto(10000)},2200)};
+const next=()=>{step++;if(step<M.length){show(step);buzz(10);tm=setTimeout(next,4200)}else last()};
+S.forEach((s,i)=>s.addEventListener('click',()=>{clearTimeout(tm);buzz(12);
+  if(i<M.length){step=i;show(i);if(!done)tm=setTimeout(next,7000)}
+  else{lightTo(M.length);say('the '+nth,'Whatever you wish for, I hope it comes true.');shoot();if(!done){done=1;setTimeout(()=>{nx.classList.add('show');auto(10000)},2200)}}}));
+tm=setTimeout(next,1600);
+})();
+</script><script src="motion.js"></script></body></html>

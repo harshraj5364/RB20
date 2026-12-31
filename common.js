@@ -1,10 +1,11 @@
 const R=(a,b)=>a+Math.random()*(b-a),P=a=>a[Math.random()*a.length|0],B=document.body,$=i=>document.getElementById(i);
 try{history.scrollRestoration='manual'}catch(e){}
 /* if the browser blocks storage (some in-app browsers do), use a temporary stand-in and keep the gate open, so nothing ever breaks */
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};   /* a tiny tap you can feel, on phones that allow it */
 (()=>{try{sessionStorage.setItem('_t','1');sessionStorage.removeItem('_t')}catch(e){const m={riya:'1'},f={getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]},clear:()=>{for(const k in m)delete m[k]}};try{Object.defineProperty(window,'sessionStorage',{value:f,configurable:true})}catch(x){}}})();
 if(!B.dataset.gate&&!sessionStorage.getItem('riya'))location.replace('index.html');
 /* the one list that decides the order of the journey */
-const FLOW=['index','spooky','sign','fairy','birthday','wishes','bestie','door','band','days','timeline','moments','reading','promises','gift','fromme1','passkey','memories','mletter','mfinal','scrap1','scrap2','scrap3','scrap4','scrap5','scrap6','yesno','gifts','letter','balloons','page2','closing','page4'];
+const FLOW=['index','spooky','sign','fairy','birthday','wishes','bestie','door','band','days','timeline','moments','reading','promises','gift','fromme1','passkey','memories','mletter','mfinal','scrap1','scrap2','scrap3','scrap4','scrap5','scrap6','yesno','gifts','letter','balloons','page2','stars','closing','page4'];
 const ix=Math.max(0,FLOW.indexOf(location.pathname.split('/').pop().replace('.html','')||'index'));
 const nextUrl=()=>(B.dataset.next||FLOW[ix+1])+'.html';   /* pages opened from the gift box say where to go next with data-next */
 /* ---- everything that scrolls by itself shares one rule: the reader is always in charge ----
@@ -101,7 +102,7 @@ function bloom(cb){
 /* number pad: needs #bx (boxes) and #kp (keys) on the page */
 function keypad(o){let v='';const bx=$('bx'),pd=$('kp'),n=o.code.length,dr=()=>[...bx.children].forEach((e,i)=>e.classList.toggle('f',i<v.length)),
 chk=()=>{if(v.length<n)return;if(v===o.code)o.ok(bx);else{o.bad(bx);v='';dr()}},
-key=k=>{if(k=='⌫')v=v.slice(0,-1);else if(k=='Clear')v='';else if(/^\d$/.test(k)&&v.length<n)v+=k;dr();if(v.length==n)setTimeout(chk,250)};
+key=k=>{buzz(8);if(k=='⌫')v=v.slice(0,-1);else if(k=='Clear')v='';else if(/^\d$/.test(k)&&v.length<n)v+=k;dr();if(v.length==n)setTimeout(chk,250)};
 pd.innerHTML=[1,2,3,4,5,6,7,8,9].concat(o.clear?['',0,'Clear']:['⌫',0,'✓']).map(k=>k===''?'<span></span>':`<button class="gk">${k}</button>`).join('');
 pd.querySelectorAll('.gk').forEach(b=>b.onclick=()=>key(b.textContent));
 addEventListener('keydown',e=>{if(o.on&&!o.on())return;key(e.key=='Backspace'?'⌫':e.key)})}
@@ -155,6 +156,10 @@ function flow(minMs){
 }
 /* museum progress row */
 const prog=n=>{document.querySelector('main').insertAdjacentHTML('beforeend',`<div class="pr">${['🧶','📅','🧭','📸','✉️','✍️'].map((e,i)=>`<i class="${i<n?'on':''}${i==n-1?' cur':''}">${e}</i>`).join('')}</div><small class="ft">Made for Riya · 19 January</small>`)};
+/* a thin ribbon at the very top shows how far through the journey she is; it grows from where the last page ended */
+if(!B.classList.contains('gx')&&ix>0){const to=ix/(FLOW.length-1)*100;let from=0;try{from=+sessionStorage.getItem('jr')||0;sessionStorage.setItem('jr',to)}catch(e){}
+  B.insertAdjacentHTML('beforeend','<div id="jr" aria-hidden="true"><i></i></div>');const ji=document.querySelector('#jr i');ji.style.width=Math.min(from,to)+'%';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ji.style.width=to+'%'}))}
 if(B.dataset.pf!==undefined)bg();
 petals(B.dataset.p===undefined?18:+B.dataset.p);
 document.querySelectorAll('[data-s]').forEach(split);
